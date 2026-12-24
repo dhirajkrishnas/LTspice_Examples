@@ -5,13 +5,15 @@ Learners do not need this page.
 ## Check everything
 
 ```text
-python scripts/lint.py             links, schematics, lesson.json. Takes seconds, no LTspice
+python scripts/lint.py             links, schematics, lesson.json, part names, answers. Takes seconds, no LTspice
 python scripts/run.py test         every simulation and every planted bug
 python scripts/run.py results      the same, and rewrites the results tables
-python scripts/run.py figures      redraws every picture
+python scripts/run.py figures      redraws every picture. Simulates only what changed since the last run
 ```
 
-Run `lint` and `test` before every push that changes a circuit.
+All except `lint` also take lesson numbers or folder names: `run.py results 15 inverter`.
+
+GitHub runs only `lint`, because LTspice is not available there. A green badge means that the files are consistent, **not** that the simulations pass. Run `test` before every push that changes a circuit.
 
 ## How a lesson is made
 
@@ -24,8 +26,20 @@ Run `lint` and `test` before every push that changes a circuit.
 | `analysis.py` | Optional: `measure(path)` returns extra results, `figures(stage, img, plt)` draws extra pictures |
 | `img/` | Written by `run.py figures`. Do not edit |
 
-In `lesson.json`, a check has the name of the measurement (`m`), a description (`what`), a `unit`, and at least one limit: `hand` with `tol` in percent, `min` or `max`.
-With `.step`, `step` picks a step by number, or `max`, `min`, `mean` or `spread` over all of them.
+In `lesson.json`, each check has these keys:
+
+| Key | Meaning |
+|---|---|
+| `m` | Name of the measurement: a `.meas` name, or a result of `analysis.py` |
+| `what`, `unit` | Text and unit in the table |
+| `hand` | The value worked out by hand, in basic units (`0.0001`, not 100 µs) |
+| `from` | Where `hand` comes from if it is **not** a hand calculation, for example `"averaged model"`. The table shows it in brackets |
+| `tol` | Largest difference from `hand`, in percent |
+| `min`, `max` | Limits, with or without `hand` |
+| `step` | With `.step`: which step, counted from 0, or `max`, `min`, `mean` or `spread` over all of them. The first step if left out |
+| `scale` | Factor for the measured value, for example `100` for percent |
+
+Every check needs at least one limit: `tol`, `min` or `max`. The `bug` entry names the file, the good schematic whose checks it must fail (`same_as`), and the checks that catch it (`caught_by`).
 
 ## Rules
 
@@ -34,6 +48,8 @@ With `.step`, `step` picks a step by number, or `max`, `min`, `mean` or `spread`
 3. Use only parts that come with LTspice, or models whose licence allows sharing, with the licence next to them.
 4. Say *simulated* until something has been measured.
 5. Write short sentences in plain words. Explain a term where it first appears.
+6. Put answers under every "Try it" list. Use backticks for a part name only if the part is in a schematic of that folder: `lint` checks both.
+7. If a tolerance is wider than 20%, say on the page why.
 
 ## Traps in LTspice
 

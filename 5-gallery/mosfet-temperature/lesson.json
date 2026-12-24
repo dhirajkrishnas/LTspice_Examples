@@ -13,15 +13,15 @@
           "m": "energy",
           "what": "Heat in the MOSFET",
           "unit": "J",
-          "hand": 0.25,
-          "tol": 15
+          "hand": 0.253,
+          "tol": 5
         },
         {
           "m": "imax",
           "what": "Peak inrush current",
           "unit": "A",
-          "hand": 2.6,
-          "tol": 20
+          "hand": 2.64,
+          "tol": 5
         }
       ]
     }

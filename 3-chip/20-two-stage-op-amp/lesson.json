@@ -8,6 +8,7 @@
           "what": "Voltage gain",
           "unit": "dB",
           "hand": 74,
+          "from": "stage 1 simulated",
           "tol": 5
         },
         {

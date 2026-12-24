@@ -26,6 +26,12 @@ No fixed resistor is exact enough. The gain must be **adjusted all the time**.
 | `R8` | takes away a steady current, which sets the target |
 | `U2`, `C5` | add up the difference and move the JFET's gate until the two balance |
 
+How large is the sine? The loop settles when the average current through `D1` equals the 5 V / 3.83 MΩ = 1.31 µA that `R8` takes away. The input of `U2` supplies about 0.25 µA of it, so 1.06 µA is left for `D1`. The average of a half-wave is $V_{peak}/\pi$, less half of the diode drop (0.28 V at this tiny current):
+
+$$V_{peak} = \pi \times (1.06\,µ \times 470k + 0.14) = 2.0\text{ V}$$
+
+The input current matters here: 0.1 µA more or less moves the peak by 0.15 V. An op-amp with FET inputs would avoid that.
+
 This is **automatic gain control** (AGC). It must be slow. If it reacts within one cycle, it bends the sine it is meant to protect.
 
 ![Start-up](img/start-up.png)
@@ -76,7 +82,15 @@ loop sits hard against a rail, check its sign before anything else.
 ## Try it
 
 1. Change `R1` and `R2` for 60 Hz.
-2. Shrink `C3` to 100 pF. What happens to the distortion, and why?
-3. What does a 1% error in `R3` do to the amplitude? (Hardly anything. Why?)
+2. `C3` sits at the gate of the JFET. Shrink it to 100 pF. What happens to the distortion, and why?
+3. What does a 1% error in `R3` do to the amplitude?
+
+<details><summary>Answers</summary>
+
+1. $R = \frac{1}{2\pi \times 60 \times 100n} = 26.5$ kΩ. LTspice then gives 60.05 Hz.
+2. It rises from 0.1% to 0.7%, mostly at 100 Hz. The control voltage carries 0.25 V of ripple, and `C3` keeps much of it away from the gate. With 100 pF, twice as much ripple reaches the gate, so the resistance of the JFET changes within each cycle and bends the sine.
+3. Hardly anything: the peak stays within 1% of 2 V. The loop moves the JFET from 470 Ω to 570 Ω (`R3` 1% high) or 370 Ω (1% low), and the gain is 3 again. The amplitude is set by `R7`, `R8` and `D1`, not by `R3`.
+
+</details>
 
 **Next:** [13 · PWM and dead time](../13-pwm-and-dead-time)

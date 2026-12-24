@@ -1,6 +1,6 @@
 # Gallery
 
-Short examples of what else LTspice can do. Each one is a single schematic and one page. They do not depend on each other: pick what looks interesting.
+Short examples of what else LTspice can do. Each one is a small circuit and one page. They do not depend on each other: pick what looks interesting.
 
 ## Power and motors
 

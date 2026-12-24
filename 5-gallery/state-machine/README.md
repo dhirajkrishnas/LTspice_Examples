@@ -16,8 +16,14 @@ Digital logic without any logic parts. The `.machine` block lists the states and
 | Length of the red phase | 10 s | **10 s** | ±3% of hand value | ✅ |
 <!-- /results -->
 
-`V(timer)` is a capacitor charged by 1 A/F, so it counts seconds. Each state change resets it. Use `.machine` to model the digital part of a mixed circuit: a charger, a sequencer, a digital control loop.
+`V(timer)` is a 1 F capacitor charged with 1 A, so it counts seconds. It runs during yellow and red, and `B1` empties it in green. That is why red ends at 13: 3 s of yellow and 10 s of red. Use `.machine` to model the digital part of a mixed circuit: a charger, a sequencer, a digital control loop.
 
-**Try it:** add a state `redyellow` between red and green, as used in much of Europe.
+**Try it:** add a state `redyellow` of 2 s between red and green, as used in much of Europe. Which lines do you need?
+
+<details><summary>Answers</summary>
+
+Add `.state redyellow 3`, and replace the last rule with two: `.rule red redyellow V(timer)>13` and `.rule redyellow green V(timer)>15`. `V(light)` is then 3 from 18 s to 20 s. The table value for red becomes 12 s, because that measurement waits for green.
+
+</details>
 
 [Back to the gallery](../README.md)

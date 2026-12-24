@@ -21,10 +21,10 @@ Three `.step` lines give every combination: 5 corners × 2 temperatures × 2 sup
 
 ![20 cases](img/corners.png)
 
-**Left: the op-amp of lesson 20 fails.** At 1.8 V it was fine in every corner. At 1.62 V its gain drops as low as 27 dB. The log says which case is worst: corner 4, cold. That is the clue:
+**Left: the op-amp of lesson 20 fails.** At 1.8 V it was fine in every corner. At 1.62 V its gain drops as low as 27 dB. The table in the log says which case is worst: corner 4, cold. That is the clue:
 
 - A slow, cold PMOS needs more gate voltage, about 1.3 V. Only 0.3 V is left below the mirror `X3`.
-- The input transistor `X1` has no voltage left across it, and stops amplifying.
+- The source of `X1` sits at 0.27 V, so only 0.04 V is left across the input transistor, and it stops amplifying.
 
 **Right: the fix.** Two changes, no extra current:
 
@@ -33,19 +33,21 @@ Three `.step` lines give every combination: 5 corners × 2 temperatures × 2 sup
 
 The worst case is now 67 dB. **This is what corner simulation is for:** the typical simulation of lesson 20 was correct, and the chip would still have failed.
 
-Also notice how little the bandwidth moves. The amplifier is biased with a fixed *current* at a chosen gm/Id, so gm hardly depends on the process.
+Also notice how little the process moves the bandwidth: ±4% at a given temperature. The amplifier is biased with a fixed *current* at a chosen gm/Id, so gm hardly depends on the process. Temperature does more: from 11 MHz at -40 °C to 8 MHz at 125 °C.
 
 ## Part 2: mismatch
 
-Corners cannot show offset, because there both input transistors change together. For that, each transistor needs its own random error. It shrinks with area:
+Corners cannot show offset, because there both input transistors change together. For that, each transistor needs its own random error. It shrinks with area. For one transistor:
 
 $$\sigma(V_{th}) = \frac{A_{VT}}{\sqrt{W \cdot L}} \qquad A_{VT} = 4.5\ mV·µm\ \text{(NMOS)},\ 6.5\ mV·µm\ \text{(PMOS)}$$
 
 **Predict** the offset of the op-amp:
 
-- input pair, 2 µm² each: $4.5/\sqrt{2} \times \sqrt{2} = 4.5\ mV$
-- mirror, 8 µm² each: $6.5/\sqrt{8} \times \sqrt{2} = 3.3\ mV$, seen from the input as $3.3 \times g_{m3}/g_{m1} = 2.2\ mV$
+- input pair, 2 µm² each: $4.5/\sqrt{2} \times \sqrt{2} = 4.5\ mV$. The last $\sqrt{2}$ is there because two random errors add up as squares.
+- mirror, 8 µm² each: $6.5/\sqrt{8} \times \sqrt{2} = 3.3\ mV$, seen from the input as $3.3 \times g_{m3}/g_{m1} = 2.2\ mV$. Both carry the same current, so the gm ratio is the ratio of the gm/Id values of lesson 19: 10/15.
 - together: $\sqrt{4.5^2 + 2.2^2} = 5\ mV$
+
+The second stage hardly counts: seen from the input, its error is divided by the gain of the first stage. The table allows ±30%, because 40 chips are a small sample: they give the spread to about ±11%, so two or three times that can happen by chance.
 
 ![Offset](img/offset.png)
 
@@ -80,15 +82,23 @@ A 10 µA reference is copied into 1 mA, on the other side of the chip. The groun
 
 <details><summary>Answer</summary>
 
-The ground wire is drawn in thin metal 1. The 25 mV it loses is subtracted from the gate-source voltage of `X2`, and with gm/Id near 9 that costs $9 \times 25\ mV \approx 20\%$ of the current.
+The ground wire is drawn in thin metal 1. The 25 mV it loses is subtracted from the gate-source voltage of `X2`, and with gm/Id near 9 that would cost $9 \times 25\ mV = 22\%$ of the current. As the current falls, the lost voltage falls too, so it settles at 18%.
 The fix in a real layout: keep mirrors together, and send the *current* across the chip, not the gate voltage.
 
 </details>
 
 ## Try it
 
-1. In `before.asc` try each half of the fix alone. Which one helps more?
+1. In `before.asc` try each half of the fix alone: only the new mirror sizes, then only the 1.0 V input level. Which one helps more?
 2. In `mismatch.asc` make the input pair `w=16 l=2`. Predict the new offset first.
-3. Put 50 fF from the gate of `X7` to ground, as a long wire would. How much phase margin does it cost?
+3. In `corners.asc`, replace the three `.step` lines by `.param corner=1 vdd=1.8`. Put 50 fF from the gate of `X7` to ground, as a wire of a few hundred µm would. How much phase margin does it cost? And 500 fF?
+
+<details><summary>Answers</summary>
+
+1. The mirror. The lowest gain of the 20 cases rises from 27 dB to 52 dB with the mirror alone, and to 45 dB with the input level alone. Neither reaches 60 dB. Together they give 67 dB.
+2. The input pair now has 32 µm² each: $4.5/\sqrt{32} \times \sqrt{2} = 1.1\ mV$. The mirror still adds 2.2 mV, so the prediction is 2.5 mV. The simulation gives 2.1 mV. The mirror is now the larger part, so making the input pair even bigger does not help much.
+3. Only 0.3° for 50 fF, and 3.4° for 500 fF, from 81°. This node already carries the large gate of `X7`, so a little more changes nothing. Do this for every long wire: it shows which ones matter.
+
+</details>
 
 **You have finished the chip path.** Next: the project, a [voltage regulator you could put on a real chip](../../4-projects/ldo).

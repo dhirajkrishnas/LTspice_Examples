@@ -81,6 +81,30 @@ def check_lessons():
                 problem(a, "its picture is missing. Run: python scripts/run.py figures " + lesson.name)
 
 
+def check_text():
+    """Part names in the text must exist in a schematic beside it, and questions need answers."""
+    for f in files("lesson.json"):
+        used = "\n".join(a.read_text(encoding="utf-8", errors="replace") for a in f.parent.glob("*.asc"))
+        known = set(re.findall(r"^SYMATTR InstName (\S+)", used, flags=re.M))
+        for line in re.findall(r"^(?:TEXT .*?!|FLAG |SYMATTR Value).*", used, flags=re.M):
+            known |= set(re.findall(r"\w+", line))           # coils in a K line, nets
+        for page in f.parent.glob("*.md"):
+            text = page.read_text(encoding="utf-8")
+            for n in sorted(set(re.findall(r"`([A-Z]\d{1,3})`", text)) - known):
+                problem(page, f"there is no part {n} in this folder. Write the name of a new part without backticks")
+            ask = re.search(r"^## Try it\s*$(.*?)(?=^## |\Z)", text, flags=re.S | re.M)
+            if ask and "<details>" not in ask[1]:
+                problem(page, "the questions under 'Try it' have no answers")
+
+
+def check_count():
+    """The front page says how many results are checked."""
+    page = ROOT / "README.md"
+    total = sum(len(s["checks"]) for f in files("lesson.json") for s in json.loads(f.read_text(encoding="utf-8"))["sims"].values())
+    if f"{total} results" not in page.read_text(encoding="utf-8"):
+        problem(page, f"the number of checked results is now {total}")
+
+
 def check_schematics():
     for f in files("*.asc"):
         raw = f.read_bytes()
@@ -109,7 +133,7 @@ def check_schematics():
             problem(f, f"two parts are called {n}")
 
 
-for step in (check_links, check_lessons, check_schematics):
+for step in (check_links, check_lessons, check_text, check_count, check_schematics):
     step()
 print("\n".join(problems) or "No problems found.")
 sys.exit(1 if problems else 0)

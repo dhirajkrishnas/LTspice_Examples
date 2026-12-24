@@ -38,7 +38,7 @@
           "m": "err",
           "what": "Gain error at 1.2 V",
           "unit": "V",
-          "hand": 0.012,
+          "hand": 0.0059,
           "tol": 45
         }
       ]

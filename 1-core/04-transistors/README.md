@@ -24,6 +24,8 @@ First it needs a steady **bias** current, so the signal has room to move both up
 
 `RE1` costs gain on purpose. Without it the gain would depend on $r_e$, which changes with temperature and with the signal itself.
 
+A signal that is too big **clips**. The top goes flat when the transistor is fully off, and the bottom when it is fully on.
+
 ![Clipping](img/clip.png)
 ![Gain](img/gain.png)
 
@@ -31,7 +33,7 @@ First it needs a steady **bias** current, so the signal has room to move both up
 
 ![Switch](img/switch.svg)
 
-A MOSFET is a resistor you turn on with voltage. Here it drives a relay coil: 120 Ω and 50 mH, so $12/122 = 98$ mA.
+A MOSFET is a resistor you turn on with voltage. Here it drives a relay coil: 120 Ω and 50 mH. The transistor adds about 2 Ω, so the current is $12/122 = 98$ mA.
 
 The danger is **turning off**. The coil's current cannot stop at once, and $V = L\,di/dt$ becomes as large as it needs to be to keep it flowing.
 `D1` gives that current a safe path back to the supply, which holds the drain at $12 + 0.8 = 12.8$ V.
@@ -59,7 +61,7 @@ The danger is **turning off**. The coil's current cannot stop at once, and $V = 
 
 <details><summary>Answer</summary>
 
-`D1` is missing, so the drain shoots far above the supply. The 2N7002 is rated for 60 V and would break down.
+`D1` is missing, so the drain shoots far above the supply, to about 3900 V in this simulation. The 2N7002 is rated for 60 V and would break down.
 **LTspice will not warn you.** This model has no breakdown voltage in it, so the simulation carries on with a
 transistor that would already be dead. Check peak voltage, current and power against the datasheet yourself, every time.
 
@@ -67,8 +69,16 @@ transistor that would already be dead. Check peak voltage, current and power aga
 
 ## Try it
 
-1. Short out `RE1`. How much gain do you get, and what happens to the shape of a 20 mV signal?
-2. Set the temperature to 75 °C with `.temp 75`. How far does the bias move?
-3. Drive the 2N7002 gate with 2.5 V instead of 5 V. Why does it get hot?
+1. Set `RE1` to `1u`, which is as good as a short circuit. How much gain do you get in `amplifier-gain.asc`, and what happens to the shape of the 20 mV signal in `amplifier-clip.asc`?
+2. Set the temperature to 75 °C with `.temp 75`. How far do the bias and the gain move from their values at 27 °C?
+3. Drive the 2N7002 gate with 2.5 V instead of 5 V. Why does it get hot? Hold `Alt` and click the transistor to plot its power.
+
+<details><summary>Answers</summary>
+
+1. The gain rises from 35 to 167, close to $4.5\,\text{k}\Omega / 27\,\Omega$. The shape gets worse: the output now swings 2.7 V up but 3.7 V down, and the distortion grows from 0.9% to 17%. The signal itself changes $r_e$, and nothing hides that any more.
+2. Not far. The collector current rises from 0.95 mA to 1.01 mA and the collector drops from 7.5 V to 7.3 V, because the base-emitter voltage falls by about 2 mV per degree. The gain falls by 2%, from 34.8 to 34.1. With `RE1` shorted it falls by 8.5%.
+3. The model starts to conduct at 1.6 V, so 2.5 V turns it on only partly. It passes 62 mA and drops 4.6 V, which makes 285 mW of heat instead of 21 mW. The coil also gets less current than it needs.
+
+</details>
 
 **Next:** [05 · Real op-amps](../05-real-op-amps)

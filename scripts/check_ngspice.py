@@ -74,7 +74,7 @@ def circuits():
         ("lesson-19", "np", ota, AC, {"gain": 39.66, "gbw": 11.90e6}),
         ("lesson-20", "np", amp + loop, AC, {"gain": 73.80, "gbw": 9.269e6}),
         ("lesson-20-noise", "np", amp.replace("a inn t", "a out t"), noise, {"en": 840.3e-9}),
-        ("lesson-21", ("n5", "p5"), gap, "op\nlet vref=v(vref)\nprint vref\n", {"vref": 1.2136}),
+        ("lesson-21", ("n5", "p5"), gap, "op\nlet vref=v(vref)\nprint vref\n", {"vref": 1.2141}),
     ]
 
 

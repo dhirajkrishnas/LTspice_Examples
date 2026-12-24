@@ -36,10 +36,10 @@
           "step": 0
         },
         {
-          "m": "overshoot",
-          "what": "Overshoot, 2 nF load",
-          "unit": "%",
-          "min": 100,
+          "m": "swing",
+          "what": "Swing 3.5 µs after the 50 mV step, 2 nF load",
+          "unit": "V",
+          "min": 0.5,
           "step": 1
         },
         {

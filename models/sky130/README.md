@@ -21,8 +21,10 @@ All take `mult` for several in parallel. To place a symbol in your own schematic
 | Parameter | Values |
 |---|---|
 | `corner` | 1 typical, 2 slow, 3 fast, 4 fast NMOS + slow PMOS, 5 slow NMOS + fast PMOS |
-| `mismatch` | 1 gives every part its own random error, drawn again for each `.step` |
-| `rcorner` | scales every resistor on the chip, for example 0.85 or 1.15 |
+| `mismatch` | 1 gives every transistor, resistor and capacitor its own random error, drawn again for each `.step`. The PNP has none |
+| `rcorner` | scales every resistor on the chip. `corner` does not change the resistors |
+
+The library already sets `rcorner` to 1, and a second `.param` for it gives an error. Change it with a step instead: `.step param rcorner list 0.85 1 1.15`.
 
 Corners 4 and 5 are called `sf` and `fs` in SKY130, the other way round from most processes. The descriptions above say what the models really do.
 
@@ -39,9 +41,9 @@ Corners 4 and 5 are called `sf` and `fs` in SKY130, the other way round from mos
 | Lesson 20, op-amp | gain | 73.80 dB | 73.79 dB |
 | | bandwidth | 9.269 MHz | 9.266 MHz |
 | | input noise at 1 kHz | 840 nV/√Hz | 840 nV/√Hz |
-| Lesson 21, bandgap | output | 1.2136 V | 1.2136 V |
+| Lesson 21, bandgap | output | 1.2141 V | 1.2136 V |
 
-The PNP, resistor and capacitor are not independent in this check: both sides use the equations in `parts.lib`.
+The PNP, resistor and capacitor are not independent in this check: both sides use the equations in `parts.lib`. LTspice does not know one parameter of the PNP, `nkf`, and ignores it. That explains the 0.5 mV in the last row: without `nkf`, ngspice gives 1.2141 V too.
 
 ## What was changed
 

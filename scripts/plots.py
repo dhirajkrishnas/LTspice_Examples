@@ -86,6 +86,14 @@ def plot(p, stage, out):
     plt.close(fig)
 
 
+def stale(stage, name, sims):
+    """True if there is no result yet, or if the schematic (or a file it uses) changed after the last run."""
+    raw = (stage / name).with_suffix(".raw")
+    used = [f for f in stage.iterdir() if f.name == name or f.suffix in (".asc", ".asy", ".lib", ".sub", ".txt")
+            and f.name not in sims and not f.name.startswith("bug")]
+    return not raw.exists() or raw.stat().st_mtime < max(f.stat().st_mtime for f in used)
+
+
 def make(lesson):
     from run import analysis, load
     info, stage = load(lesson), lt.stage(lesson)
@@ -94,13 +102,13 @@ def make(lesson):
     for f in sorted(lesson.glob("*.asc")):
         if not f.name.startswith("bug"):
             draw.draw(f, img / f"{f.stem}.svg")
-    ran = set()
-    for p in info.get("plots", []):
-        if p["file"] not in ran and not (stage / p["file"]).with_suffix(".raw").exists():
-            lt.simulate(stage / p["file"])
-        ran.add(p["file"])
+    mod, plots = analysis(lesson), info.get("plots", [])
+    extra = mod and hasattr(mod, "figures")                  # these pictures can need any of the results
+    for name in dict.fromkeys([p["file"] for p in plots] + (list(info["sims"]) if extra else [])):
+        if stale(stage, name, info["sims"]):
+            lt.simulate(stage / name)
+    for p in plots:
         plot(p, stage, img / p["out"])
-    mod = analysis(lesson)
-    if mod and hasattr(mod, "figures"):
+    if extra:
         mod.figures(stage, img, plt)
     print("drew", lesson.name)

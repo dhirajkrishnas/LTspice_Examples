@@ -9,11 +9,13 @@ No extra package is needed for the first half.
 "C:\Program Files\ADI\LTspice\LTspice.exe" -b my-circuit.asc
 ```
 
+In PowerShell, put `&` in front. If you installed LTspice only for yourself, it is in `%LOCALAPPDATA%\Programs\ADI\LTspice`.
+
 `-b` means batch. LTspice runs, writes `.log` and `.raw`, and closes. The `.meas` results are in the log, and also in a small SQLite database (`.db`) that Python can read directly.
 
 ## Use the helpers
 
-[`scripts/lt.py`](../scripts/lt.py) is about 150 lines and does the rest:
+[`scripts/lt.py`](../scripts/lt.py) is about 160 lines and does the rest. Run this in the folder of the repository:
 
 ```python
 import sys
@@ -51,7 +53,7 @@ If LTspice is in an unusual place, set the environment variable `LTSPICE` to `LT
 
 ## Two warnings
 
-- **Run one LTspice at a time.** It already uses several processor cores. Two copies can slow each other down until neither gets anywhere.
+- **Run one LTspice at a time.** It already uses several processor cores. Two copies can slow each other down until neither gets anywhere. `lt.simulate` therefore waits its turn if another script in this repository is running one.
 - **Batch runs hide warnings.** Read the log when a result surprises you.
 
 ## Other tools

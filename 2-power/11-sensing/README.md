@@ -58,12 +58,12 @@ A transformer cannot pass DC. Below $f = \frac{R}{2\pi L} = \frac{10}{2\pi \time
 
 ## Find the bug
 
-`bug.asc` gives a hundred times too much voltage, and the wrong waveform. A real one can be dangerous. Why?
+`bug.asc` gives a square wave of 100 V, where the good circuit gives a triangle of 0.5 V. A real one can be dangerous. Why?
 
 <details><summary>Answer</summary>
 
-The burden resistor is 100 kΩ, which is almost an open circuit. The transformer still tries to push 1/100 of the
-current through it, so its voltage climbs until the core gives up. **Never run a current transformer with its secondary open.**
+The burden resistor is 100 kΩ, which is almost an open circuit. The secondary current can no longer cancel the field of the wire, so all of the
+wire's current magnetises the core. The voltage is then the mutual inductance times the slope of the current: 100 µH × 1 A/µs = 100 V. The faster the current changes, the higher the voltage. In a real one, only saturation of the core sets a limit. **Never run a current transformer with its secondary open.**
 A large one can produce thousands of volts.
 
 </details>
@@ -72,6 +72,14 @@ A large one can produce thousands of volts.
 
 1. What burden gives 0.2 V per amp? What happens to the lowest usable frequency?
 2. In `difference-amp.asc`, set the error to 0.1%. How small is the leak now?
-3. Raise `C1` in the shunt circuit to 10 nF. How long does it now take to notice a short circuit? Is that safe if the current rises at 0.5 A/µs?
+3. Raise `C1` in the shunt circuit to 10 nF. How long does it now take to notice a short circuit? Is that safe if the current rises at 0.5 A/µs? (Set `I1` to `PWL(0 0 100u 50)` and replace the `.dc` line with `.tran 70u`. The trip level of 16 A is 1.61 V at the output.)
+
+<details><summary>Answers</summary>
+
+1. 20 Ω. The lowest usable frequency doubles too, to 318 Hz. A larger signal costs bandwidth at the low end.
+2. 1.34 mV, which looks like 0.023 V on the output. All four resistors can be off by 0.1%. In the worst case the errors add up to four times that.
+3. About 10 µs late instead of 0.1 µs. The trip comes at 21 A instead of 16 A. That is safe only if every part survives 21 A, and if the inductor does not saturate first ([lesson 10](../10-dc-dc-converters)). If both switches of a leg are on, the current rises thousands of times faster, and 10 µs is far too late.
+
+</details>
 
 **Next:** [12 · Sine and triangle](../12-sine-and-triangle)

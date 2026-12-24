@@ -21,4 +21,10 @@ Each block takes its values from the parameters on its instance: `f0` and `Q`. T
 
 **Try it:** add a third block for a 6th-order filter. The three Q values are then 0.518, 0.707 and 1.932.
 
+<details><summary>Answers</summary>
+
+The gain at 1 kHz stays -3 dB, but at 10 kHz it is now -120 dB instead of -80 dB: each block adds 40 dB per decade. All three Q values change, also those of the first two blocks.
+
+</details>
+
 [Back to the gallery](../README.md)

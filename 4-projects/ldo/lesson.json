@@ -36,7 +36,7 @@
         },
         {
           "m": "ton",
-          "what": "Time to start",
+          "what": "Time to start, with a supply that rises in 10 µs",
           "unit": "s",
           "max": 3e-05
         }

@@ -5,6 +5,8 @@ import re
 import shutil
 import sqlite3
 import subprocess
+import time
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,14 +53,35 @@ def stage(lesson):
     return dst
 
 
+@contextmanager
+def one_at_a_time():
+    """Wait for our turn. Two LTspice runs side by side can fight over the processor until neither makes progress."""
+    import msvcrt
+    BUILD.mkdir(exist_ok=True)
+    with open(BUILD / "ltspice.lock", "a+b") as f:
+        while True:
+            try:
+                f.seek(0)
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+                break
+            except OSError:
+                time.sleep(0.1)
+        try:
+            yield
+        finally:
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+
+
 def simulate(path, timeout=600):
     """Run one schematic or netlist in batch mode. Raises with the log on failure."""
     path = Path(path)
     for ext in (".log", ".raw", ".db"):
         path.with_suffix(ext).unlink(missing_ok=True)
     # Slightly raised priority: LTspice's solver threads wait for each other, and stall if other programs keep interrupting them.
-    p = subprocess.run([find_ltspice(), "-b", str(path)], timeout=timeout,
-                       creationflags=getattr(subprocess, "ABOVE_NORMAL_PRIORITY_CLASS", 0))
+    with one_at_a_time():
+        p = subprocess.run([find_ltspice(), "-b", str(path)], timeout=timeout,
+                           creationflags=getattr(subprocess, "ABOVE_NORMAL_PRIORITY_CLASS", 0))
     log = path.with_suffix(".log")
     text = decode(log.read_bytes()) if log.exists() else "(no log file)"
     if p.returncode or not path.with_suffix(".raw").exists():

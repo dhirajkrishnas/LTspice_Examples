@@ -2,7 +2,7 @@
 
 **Shows:** `.step temp`, `.tf`, a resistor with a formula
 
-A thermistor is a resistor that falls as it warms up. `R1` has the formula from its datasheet as its value, and `.step temp` runs the circuit at every temperature from -20 to 100 °C.
+A thermistor is a resistor whose resistance falls as it warms up. `R1` has the formula from its datasheet as its value, and `.step temp` runs the circuit from -20 to 100 °C in steps of 5 °C.
 
 ![Schematic](img/temperature-sensor.svg)
 
@@ -15,10 +15,16 @@ A thermistor is a resistor that falls as it warms up. `R1` has the formula from 
 | Output resistance at 0 °C | 7.71 kΩ | **7.71 kΩ** | ±1% of hand value | ✅ |
 <!-- /results -->
 
-`.tf` is the quickest analysis there is. In one step it gives the small-signal gain, the input resistance and the output resistance. Here the output resistance is $R_1 \parallel R_2$. It tells you what you may connect: an ADC input that needs less than 10 kΩ is safe at 25 °C, but not at -20 °C.
+`.tf` is a quick analysis for DC. In one step it gives the small-signal gain, the input resistance and the output resistance. Here the output resistance is $R_1 \parallel R_2$. It tells you what you may connect: an ADC input that wants a source below 8 kΩ is happy at 25 °C, but not at -20 °C, where this is 9.1 kΩ.
 
 ![Against temperature](img/temperature.png)
 
-**Try it:** lower `R2` to 1k. The sensor now works best at a different temperature. Which one?
+**Try it:** lower `R2` to 1k. The sensor now works best (most volts per degree) at a different temperature. Which one?
+
+<details><summary>Answers</summary>
+
+At about 76 °C, where the output falls by 26 mV per degree. With 10k the best point is about 18 °C, with 37 mV per degree. The best point is a little below the temperature where `R1` and `R2` are equal (88 °C and 25 °C).
+
+</details>
 
 [Back to the gallery](../README.md)

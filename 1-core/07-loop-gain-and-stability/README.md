@@ -14,13 +14,13 @@ Feedback corrects errors, but the correction arrives **late**. If it is late by 
 
 Go once round the loop, from the op-amp's input to its output and back. The gain you collect is the **loop gain** $T$. Two numbers matter:
 
-- **Crossover frequency** $f_c$: where $|T| = 1$ (0 dB). Above it, feedback has no effect.
+- **Crossover frequency** $f_c$: where $|T| = 1$ (0 dB). Above it, feedback has little effect.
 - **Phase margin**: how many degrees are left before the correction becomes a push, measured at $f_c$.
 
 | Phase margin | Behaviour |
 |---:|---|
 | 0° or less | oscillates |
-| 30° | rings a lot (about 37% overshoot) |
+| 30° | rings a lot (about 42% overshoot) |
 | 45° | about 23% overshoot |
 | 60° | about 9%, a good target |
 
@@ -37,7 +37,7 @@ $$T = -\frac{V(\text{drv})}{V(\text{fb})}$$
 The minus sign is the op-amp's inverting input. Leave it off, and **the phase you read is the phase margin**.
 
 This works where a low impedance drives a high one, such as an op-amp output feeding its own input. LTspice also has a tool for circuits
-that switch, the `.fra` command, used in [lesson 15](../../2-power/15-control-loop).
+that switch, the `.fra` command. The [loop analyzer](../../5-gallery/loop-analyzer) in the gallery uses it.
 
 ![Loop gain](img/loop-gain.png)
 
@@ -56,12 +56,15 @@ instead of a capacitor, and the lost phase returns.
 | Phase margin, 2 nF load | – | **-16.1°** | at most 0° | ✅ |
 | Phase margin, 2 nF through 150 Ω | – | **57.6°** | at least 45° | ✅ |
 | Overshoot, 20 pF load | – | **27.3%** | at most 35% | ✅ |
-| Overshoot, 2 nF load | – | **1064%** | at least 100% | ✅ |
-| Overshoot, 2 nF through 150 Ω | – | **-9.54e-05%** | at most 10% | ✅ |
+| Swing 3.5 µs after the 50 mV step, 2 nF load | – | **1.05 V** | at least 500 mV | ✅ |
+| Overshoot, 2 nF through 150 Ω | – | **0%** | at most 10% | ✅ |
 <!-- /results -->
 
-The two files agree: more phase margin gives less overshoot, and a negative margin oscillates. The table's rule is for simple
-two-pole loops, so expect real circuits to differ by several percent.
+The two files agree: a negative margin oscillates, and a good margin settles. With 2 nF the output never settles, so "overshoot" has no meaning there.
+The check looks at the swing instead: a 50 mV step leaves a swing of about 1 V that does not die.
+
+The overshoot table is for simple two-pole loops. For 48° it says about 20%, and this op-amp gives 27%.
+The 0% in the last line needs care too. It is measured at the load, after the 150 Ω and 2 nF have smoothed the step. At the op-amp side of the resistor the overshoot is 25%.
 
 ## Find the bug
 
@@ -80,6 +83,14 @@ The price of the correct version: the loop no longer corrects the voltage lost a
 
 1. Find the smallest `Riso` that gives 45° with 2 nF.
 2. Raise the load to 100 nF. Does the same resistor still work? Why?
-3. Turn the follower into an amplifier with a gain of 10. The loop gain falls by 10. Is it more or less stable?
+3. In `loop-gain.asc`, turn the follower into an amplifier with a gain of 10. Put 9 kΩ between `V3` and the `−` input, and 1 kΩ from the `−` input to the net `in`. Keep the label `fb` on the `V3` side of the 9 kΩ. The loop gain falls by 10. Is each of the three cases more or less stable?
+
+<details><summary>Answers</summary>
+
+1. About 96 Ω, so use 100 Ω, which gives 46°.
+2. Yes, and the margin is even better: 68°. The frequency $\frac{1}{2\pi RC}$ falls to 11 kHz, so at crossover the op-amp sees a pure 150 Ω. The price is speed: the load now settles with $RC = 15$ µs.
+3. It depends. The usual rule says "more stable", because crossover moves down, away from the slow parts of the op-amp. Here the phase curves have a dip near 500 kHz, and crossover moves towards it. With 20 pF nothing changes (49°), 2 nF alone still oscillates (−7°), and 2 nF through 150 Ω gets **worse** (30°). Measure the loop, do not trust the rule.
+
+</details>
 
 **Next:** [08 · Noise and tolerance](../08-noise-and-tolerance)

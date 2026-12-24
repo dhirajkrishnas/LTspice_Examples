@@ -1,5 +1,7 @@
 # Learn analog design with LTspice
 
+[![Checks](https://github.com/dhirajkrishnas/LTspice_Examples/actions/workflows/checks.yml/badge.svg)](https://github.com/dhirajkrishnas/LTspice_Examples/actions/workflows/checks.yml)
+
 A free, hands-on course that starts with one resistor and one capacitor and ends with two complete designs: a **100 VA sine-wave inverter** and a **voltage regulator on a chip**.
 Everything runs in the free simulator **LTspice**. You need no hardware and no other software.
 
@@ -22,13 +24,13 @@ Everything runs in the free simulator **LTspice**. You need no hardware and no o
 2. Open `1-core/00-first-circuit/rc-step.asc` and press **Run**
 3. Follow [lesson 00](1-core/00-first-circuit)
 
-You should know what voltage, current and resistance are. The lessons explain the rest.
+You should know what voltage, current and resistance are. The lessons explain the rest, and the [glossary](docs/glossary.md) helps when you forget a word.
 
 ## What makes it different
 
-- **You predict first.** Every lesson works out the answer by hand, then simulates it. If they differ, you find out why.
+- **You predict first.** Every lesson works out the main results by hand, then simulates them. If they differ, you find out why.
 - **Every lesson has a planted bug.** The schematic looks right and gives a wrong answer. Can you find it?
-- **Every number is checked.** A script runs all simulations and compares 226 results with their limits. The tables on the pages are its output.
+- **The results are checked.** A script runs the simulations and compares 230 results with their limits. The results tables are its output.
 - **Failure is part of it.** You will see ringing, oscillation, saturation, thermal limits, and a simulator that lies.
 
 ## The lessons
@@ -95,13 +97,13 @@ These lessons use real transistor models of [SkyWater SKY130](models/sky130), a 
 |---|---|
 | **Simulated** | Everything. Run with LTspice 26.2.1 on Windows. |
 | **Compared with a second simulator** | The SKY130 models and circuits, with ngspice: eight results agree within 0.5%. |
-| **Measured on hardware** | Nothing yet. The inverter has a [build guide](4-projects/inverter/build.md) with an empty *Measured* column. |
+| **Measured on hardware** | Nothing yet. The [inverter](4-projects/inverter) has a [build guide](4-projects/inverter/build.md), and its table has an empty *Measured* column. |
 
 If you build something, please open an issue and say how it went.
 
 ## More
 
-[Setup](docs/setup.md) · [LTspice guide and feature list](docs/using-ltspice.md) · [LTspice from Python](docs/python.md) · [LTspice with an AI agent](docs/ai-agent.md) · [Maintaining this repository](docs/maintaining.md)
+[Setup](docs/setup.md) · [LTspice guide and feature list](docs/using-ltspice.md) · [Glossary](docs/glossary.md) · [LTspice from Python](docs/python.md) · [LTspice with an AI agent](docs/ai-agent.md) · [Maintaining this repository](docs/maintaining.md)
 
 Free to use and share under the [MIT licence](LICENSE). The SKY130 models have their own [Apache 2.0 licence](models/sky130/LICENSE).
 LTspice is a product of Analog Devices. This course is independent of them.

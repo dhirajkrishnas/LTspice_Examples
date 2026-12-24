@@ -19,4 +19,10 @@ By hand: $Q = \sqrt{200/50-1} = 1.73$, so $X_L = 86.6\ Ω$ → 31.8 nH and $X_C 
 
 **Try it:** use the nearest parts you can buy, 33 nH and 3.3 pF. Is the match still good enough (S11 below -10 dB)?
 
+<details><summary>Answers</summary>
+
+Yes: S11 is -25 dB at 433 MHz, so only 0.3% of the power comes back.
+
+</details>
+
 [Back to the gallery](../README.md)

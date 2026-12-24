@@ -42,7 +42,7 @@
           "m": "att",
           "what": "Gain at 80 kHz",
           "unit": "V/V",
-          "hand": 0.00397,
+          "hand": 0.00396,
           "tol": 3,
           "step": 0
         }

@@ -15,7 +15,7 @@
           "m": "pm",
           "what": "Voltage loop phase margin, no load",
           "unit": "°",
-          "hand": 64,
+          "hand": 65,
           "tol": 5,
           "step": 1
         },
@@ -46,6 +46,7 @@
           "what": "Crossover measured on the switching circuit",
           "unit": "Hz",
           "hand": 6800.0,
+          "from": "averaged model",
           "tol": 8
         },
         {
@@ -53,6 +54,7 @@
           "what": "Phase margin measured on the switching circuit",
           "unit": "°",
           "hand": 73,
+          "from": "averaged model",
           "tol": 8
         }
       ]

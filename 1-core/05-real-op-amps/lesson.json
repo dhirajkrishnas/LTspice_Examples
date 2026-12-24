@@ -15,7 +15,7 @@
           "what": "Bandwidth",
           "unit": "Hz",
           "hand": 79000.0,
-          "tol": 25
+          "tol": 20
         }
       ]
     },
@@ -34,7 +34,7 @@
           "what": "Output peak, 1 V input",
           "unit": "V",
           "hand": 3.1,
-          "tol": 25,
+          "tol": 10,
           "step": 1
         },
         {
@@ -42,7 +42,7 @@
           "what": "Fastest output, 1 V input",
           "unit": "V/s",
           "hand": 250000.0,
-          "tol": 25,
+          "tol": 10,
           "step": 1
         }
       ]
@@ -86,8 +86,8 @@
       "file": "big-signal.asc",
       "xscale": 1000000.0,
       "x": [
-        50,
-        200
+        850,
+        1000
       ],
       "xlabel": "Time (µs)",
       "pick": [
@@ -106,7 +106,13 @@
             ]
           ],
           "label": "Voltage (V)",
-          "title": "A 10 V sine at 20 kHz comes out as a small triangle"
+          "title": "A 10 V sine at 20 kHz comes out as a small triangle",
+          "ylim": [
+            -12,
+            17
+          ],
+          "cols": 2,
+          "legend": "upper right"
         }
       ]
     }

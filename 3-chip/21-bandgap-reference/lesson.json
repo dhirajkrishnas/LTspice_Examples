@@ -22,7 +22,7 @@
       "checks": [
         {
           "m": "start",
-          "what": "Works from a supply of",
+          "what": "Supply at which it reaches 1.20 V",
           "unit": "V",
           "max": 2.2,
           "scale": 1000
@@ -58,8 +58,8 @@
           "m": "spread",
           "what": "Spread between chips (standard deviation)",
           "unit": "%",
-          "hand": 1.5,
-          "tol": 35
+          "hand": 1.4,
+          "tol": 30
         }
       ]
     },

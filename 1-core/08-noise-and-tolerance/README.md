@@ -21,7 +21,7 @@ Op-amps add voltage noise and current noise of their own. Independent noises add
 | **Total**, $\sqrt{2.5^2 + 1.28^2}$ | **2.8** |
 
 The output has 101 times that: 283 nV/√Hz. Bandwidth is $8\,\text{MHz}/101 = 79$ kHz, and a gentle single-pole roll-off
-lets through 1.57 times as much noise as a sharp one. So the total is $283\,\text{nV} \times \sqrt{1.57 \times 79k} = 100$ µV rms.
+lets through 1.57 times as much noise power as a sharp one. So the total is $283\,\text{nV} \times \sqrt{1.57 \times 79k} = 100$ µV rms.
 
 **Simulate** with `.noise V(out) V3 dec 100 10 10Meg`. Plot `V(onoise)` for noise at the output and `V(inoise)` for the same noise referred to the input.
 
@@ -55,6 +55,9 @@ The capacitor does nearly all the damage. A 0.1% resistor here would be money wa
 | Largest error among 500 circuits | – | **6.21%** | 4.5% to 6.4% | ✅ |
 <!-- /results -->
 
+The density is a little low because the LT1007 model has 2.3 nV/√Hz of voltage noise, not 2.5. The total is still higher than by hand, because the
+model is faster than the datasheet's typical 8 MHz: its bandwidth here is 122 kHz, not 79 kHz, and more bandwidth lets more noise through.
+
 ## Find the bug
 
 `bug.asc` has the same gain of 101 and the same op-amp, but it is several times noisier. Why?
@@ -68,8 +71,16 @@ now flows through 10 kΩ as well. **A low-noise op-amp needs low-value resistors
 
 ## Try it
 
-1. Use an `LTC6241` with ±2.5 V supplies in `bug.asc`. CMOS inputs have almost no current noise. How much does that help?
+1. In `bug.asc`, replace `U1` with an `LTC6241` and set both supplies to 2.5 V (its limit is 6 V in total). CMOS inputs have almost no current noise. How much does that help?
 2. Replace `mc` with `gauss` in `tolerance.asc`: `{100n*(1+gauss(0.05/3))}`. How does the histogram change shape?
-3. Real capacitors also drift with temperature and voltage. Add 10% for that. Is a 5% capacitor still worth buying?
+3. Real capacitors also drift with temperature and voltage. Add ±10% for that: `{mc(100n,0.05)*mc(1,0.1)}`. How much does a 5% capacitor still gain you over a 10% one?
+
+<details><summary>Answers</summary>
+
+1. It does not help: 14.5 nV/√Hz instead of 13.6. The noise of the 10 kΩ (12.8) dominates, and the LTC6241 has more voltage noise (about 7). CMOS wins when the resistors are very large: with `R1` = 1 MΩ and `R2` = 100 MΩ the LT1007 gives 418 nV/√Hz and the LTC6241 only 126.
+2. It changes from a flat top with steep sides to a bell shape. The spread falls from 3.0% to 1.8%, and twice as many circuits land within 1% of the target. But the bell has tails: about 1 capacitor in 400 is now more than 5% off.
+3. Not much. The spread is 6.6% with the 5% part and 8.5% with a 10% part, because the drift dominates. A capacitor that does not drift (type C0G) helps more than a tighter tolerance.
+
+</details>
 
 **Next:** [09 · Filters and driving an ADC](../09-filters-and-adc-driving)

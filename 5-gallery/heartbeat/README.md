@@ -2,7 +2,7 @@
 
 **Shows:** a signal from a text file (`PWL file=`), `Laplace` sources
 
-An ECG amplifier picks up more mains hum than heartbeat. `V1` reads the heartbeat from the text file `heartbeat.txt` (an artificial one), and `V2` adds the hum. The op-amp circuit is a **twin-T notch**: it removes 50 Hz and keeps the rest.
+An ECG amplifier picks up as much mains hum as heartbeat: here about 1 V of each. `V1` reads the heartbeat from the text file `heartbeat.txt` (an artificial one), and `V2` adds the hum. The op-amp circuit is a **twin-T notch**: it removes 50 Hz and keeps the rest.
 
 ![Schematic](img/heartbeat.svg)
 
@@ -20,6 +20,12 @@ The lower circuit does the same with one line of mathematics. `E1` has a transfe
 
 The divider `R4`, `R5` sets the width: $Q = \frac{1}{4(1-0.9)} = 2.5$. A narrower notch disturbs the heartbeat less, but takes longer to settle and needs more exact parts.
 
-**Try it:** make `C1` 5% larger, like a real capacitor. How much hum comes back?
+**Try it:** make `C1` 5% larger, like a real capacitor. How much hum comes back in `V(out)`?
+
+<details><summary>Answers</summary>
+
+96 mV, about 10% of the hum, instead of 1.3 mV. The notch is only deep when all six parts match.
+
+</details>
 
 [Back to the gallery](../README.md)

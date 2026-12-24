@@ -6,7 +6,8 @@ schematic also opens and runs in the LTspice window.
     python scripts/run.py 02 bug              check that the planted bug is caught
     python scripts/run.py 02 figures          redraw its pictures (needs numpy, matplotlib)
     python scripts/run.py test [1 2 15 ...]   everything: results and bugs, for all or some levels
-    python scripts/run.py results             rewrite the results tables in every README
+    python scripts/run.py results [1 2 15 ...]  the same, and rewrite the results tables
+    python scripts/run.py figures [1 2 15 ...]  redraw the pictures
 """
 import importlib.util
 import json
@@ -47,8 +48,12 @@ def eng(v, unit):
     """1592 Hz -> 1.59 kHz"""
     if v is None:
         return "no result"
+    if unit == "V/s":                                        # slew rates are always quoted per microsecond
+        return f"{v / 1e6:.3g} V/µs"
+    if unit == "%" and abs(v) < 1e-3:                        # rounding noise, not a result
+        return "0%"
     if unit in PLAIN or v == 0:
-        s = f"{v:.0f}" if abs(v) >= 1000 else f"{v:.3g}"
+        s = f"{v:.0f}" if abs(v) >= 999.5 else f"{v:.3g}"
         return f"{s} {unit}".strip().replace(" %", "%").replace(" °", "°").replace("°C", " °C").replace("/ °C", "/°C")
     for p, f in (("G", 1e9), ("M", 1e6), ("k", 1e3), ("", 1), ("m", 1e-3), ("µ", 1e-6), ("n", 1e-9), ("p", 1e-12), ("f", 1e-15)):
         if abs(v) >= f * 0.9995:
@@ -142,7 +147,8 @@ def table(rows):
     out = ["| Quantity | By hand | LTspice | Pass if | |", "|---|---:|---:|---|---|"]
     for _, c, v, ok in rows:
         u = c.get("unit", "")
-        out.append(f"| {c['what']} | {eng(c['hand'], u) if 'hand' in c else '–'} | **{eng(v, u)}** | {limit(c)} | {'✅' if ok else '❌'} |")
+        hand = eng(c["hand"], u) + (f" ({c['from']})" if "from" in c else "") if "hand" in c else "–"
+        out.append(f"| {c['what']} | {hand} | **{eng(v, u)}** | {limit(c)} | {'✅' if ok else '❌'} |")
     return "\n".join(out)
 
 

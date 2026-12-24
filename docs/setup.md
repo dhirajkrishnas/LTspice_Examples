@@ -18,6 +18,7 @@ This course was made with **LTspice 26.2.1**. The gallery needs a recent version
 
 ```text
 git clone https://github.com/dhirajkrishnas/LTspice_Examples.git
+cd LTspice_Examples
 ```
 
 Or use **Code** → **Download ZIP** on GitHub, and unpack it.
@@ -43,7 +44,7 @@ You are ready for [lesson 00](../1-core/00-first-circuit). To see what the butto
 
 Inside a lesson, `README.md` is the text, every `.asc` file is a schematic you can open, and `bug.asc` is the one with a mistake.
 
-LTspice writes result files next to the schematic (`.raw`, `.log`, `.net`). Git ignores them, and you can delete them at any time.
+LTspice writes result files next to the schematic (`.raw`, `.log`, `.net`, `.db`). Git ignores them, and you can delete them at any time.
 
 ## When something goes wrong
 
@@ -52,14 +53,15 @@ LTspice writes result files next to the schematic (`.raw`, `.log`, `.net`). Git 
 | *Could not open library file* or *Unknown subcircuit* in the chip path | The schematic was moved. It looks for the models in `../../models` |
 | A symbol is missing | The same: some parts have their symbol next to the schematic |
 | The simulation never ends | Press **Alt+S**. Some project files need minutes, which their page says |
-| The result differs from the page | Compare your LTspice version (**Help** → **About**). If the difference is large, please open an issue |
+| The result differs from the page | Compare your LTspice version (**Help** → **About LTspice**). If the difference is large, please open an issue |
 | *Time step too small* | See the end of [lesson 06](../1-core/06-when-the-simulator-lies) |
 
 ## Optional: Python
 
-The scripts repeat every check. They need Python 3.10 or later, and `pip install numpy matplotlib` for the pictures.
+The scripts repeat every check. They need Windows and Python 3.10 or later. Some checks need `numpy`, and the pictures need `matplotlib`. Run these in the folder of the repository:
 
 ```text
+pip install numpy matplotlib
 python scripts/run.py list
 python scripts/run.py 00
 ```

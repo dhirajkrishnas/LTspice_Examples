@@ -92,7 +92,7 @@
             ]
           ],
           "label": "Output for 1 A (dBV)",
-          "title": "A current transformer passes 100 mV per amp above 160 Hz, and nothing at DC"
+          "title": "Above 160 Hz it passes 100 mV per amp. At DC, nothing"
         }
       ]
     }

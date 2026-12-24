@@ -108,6 +108,13 @@
           "step": "max"
         },
         {
+          "m": "goff",
+          "what": "Highest gate voltage of a MOSFET that is off",
+          "unit": "V",
+          "max": 1.6,
+          "step": "max"
+        },
+        {
           "m": "eff",
           "what": "Power stage efficiency at the peak of the sine",
           "unit": "%",
@@ -188,8 +195,8 @@
       "file": "power-stage.asc",
       "xscale": 1000000.0,
       "x": [
-        0,
-        50
+        9,
+        17
       ],
       "xlabel": "Time (µs)",
       "pick": [
@@ -199,16 +206,16 @@
         {
           "y": [
             [
-              "V(a)",
-              "leg A"
+              "V(db)-V(b)",
+              "upper MOSFET, M3"
             ],
             [
               "V(b)",
-              "leg B"
+              "lower MOSFET, M4"
             ]
           ],
-          "label": "Voltage (V)",
-          "title": "Real MOSFETs at the peak of the sine: both legs stay below 80 V",
+          "label": "Drain to source (V)",
+          "title": "Voltage across the MOSFETs of leg B: hardly any ringing",
           "lines": [
             [
               80,

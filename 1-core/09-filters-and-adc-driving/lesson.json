@@ -25,7 +25,7 @@
           "m": "kick",
           "what": "Dip when the ADC samples, R = 300 Ω",
           "unit": "V",
-          "hand": 0.1165,
+          "hand": 0.116505,
           "tol": 6,
           "step": 1
         },

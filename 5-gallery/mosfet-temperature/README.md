@@ -12,12 +12,18 @@ Plugging a board into a live 48 V supply must not draw a huge current into its e
 | Quantity | By hand | LTspice | Pass if | |
 |---|---:|---:|---|---|
 | Hottest silicon temperature | – | **54.1 °C** | at most 150 °C | ✅ |
-| Heat in the MOSFET | 250 mJ | **253 mJ** | ±15% of hand value | ✅ |
-| Peak inrush current | 2.6 A | **2.64 A** | ±20% of hand value | ✅ |
+| Heat in the MOSFET | 253 mJ | **253 mJ** | ±5% of hand value | ✅ |
+| Peak inrush current | 2.64 A | **2.64 A** | ±5% of hand value | ✅ |
 <!-- /results -->
 
-The output follows the gate at 12 V/ms, so the current is $C \cdot dV/dt = 2.6$ A. The capacitor holds $\frac{1}{2}CV^2 = 0.25$ J when it is full, and the MOSFET turns the same amount of energy into heat, however slowly you charge it. Slower is still better: the heat has time to spread.
+The output follows the gate at 60 V / 5 ms = 12 V/ms, so the current is $C \cdot dV/dt = 2.64$ A. The capacitor holds $\frac{1}{2}CV^2 = 253$ mJ when it is full, and the MOSFET turns the same amount of energy into heat, however slowly you charge it. Slower is still better: the heat has time to spread.
 
-**Try it:** make `C1` ten times larger. Is the MOSFET still below its limit of 150 °C? Then slow the ramp of `V2`.
+**Try it:** make `C1` ten times larger. Is the MOSFET still below 175 °C, the limit in its datasheet? Then slow the ramp of `V2` (the `5m`) and make `.tran` longer to match. Which ramp keeps it below 150 °C?
+
+<details><summary>Answers</summary>
+
+No: the current is ten times larger and the silicon reaches 204 °C. A ramp of 20 ms brings it down to 125 °C, and 50 ms to 88 °C. The energy is the same 2.5 J each time, but the heat has more time to spread.
+
+</details>
 
 [Back to the gallery](../README.md)

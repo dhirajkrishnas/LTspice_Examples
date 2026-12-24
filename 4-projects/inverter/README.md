@@ -24,15 +24,19 @@ Every block comes from a lesson in the [power path](../../2-power).
 | Peak fault current | 16 A | **16.1 A** | ±10% of hand value | ✅ |
 | Current 1 ms later | – | **134 µA** | at most 10 mA | ✅ |
 | Lowest phase margin of 100 builds | – | **57.8°** | at least 45° | ✅ |
-| Highest MOSFET voltage | – | **62.5 V** | at most 80 V | ✅ |
-| Power stage efficiency at the peak of the sine | – | **99.2%** | at least 97% | ✅ |
+| Highest MOSFET voltage | – | **51.4 V** | at most 80 V | ✅ |
+| Highest gate voltage of a MOSFET that is off | – | **708 mV** | at most 1.6 V | ✅ |
+| Power stage efficiency at the peak of the sine | – | **99%** | at least 97% | ✅ |
 <!-- /results -->
 
 | Also | Target | Simulated | Measured |
 |---|---|---|---|
 | Output voltage | 24 V ±2% | see above | – |
 | Efficiency of the whole unit | above 90% | power stage only, see [design review](design-review.md#losses) | – |
-| MOSFET temperature at 40 °C | below 100 °C | about 55 °C ([lesson 16](../../2-power/16-emi-and-heat)) | – |
+| MOSFET temperature at 40 °C | below 100 °C | about 52 °C ([lesson 16](../../2-power/16-emi-and-heat), with 2.9 A rms in each MOSFET) | – |
+
+By hand: 100 VA at 24 V is 4.17 A rms, or 5.9 A peak. Half of the 1.5 A ripple comes on top, which makes 6.6 A. The fault current should stop at the 16 A trip level.
+*Recovery* means that the output is back within 5% of the 34 V peak.
 
 ## How it works
 
@@ -60,7 +64,7 @@ flowchart LR
 
 ## Files
 
-No single simulation answers every question. A model with real MOSFETs needs 2 ns steps, so 40 ms of it would take hours.
+No single simulation answers every question. A model with real MOSFETs needs 2 ns steps, so 40 ms of it would take half an hour or more.
 Each file keeps only the detail its question needs.
 
 | File | Question | Bridge model |
@@ -80,11 +84,11 @@ Run them all with `python scripts/run.py inverter`.
 
 ![Load step](img/load-step.png)
 
-**A rectifier.** Most electronics draw current in short pulses at the peak. This is the standard test for an inverter, and where cheap ones flatten the sine.
+**A rectifier.** Most electronics draw current in short pulses at the peak. This is the standard test for an inverter, and where cheap ones flatten the sine. This load is a little harder than the specification: it draws 4.8 A rms, which is 115 VA, for 77 W of real power.
 
 ![Rectifier load](img/rectifier.png)
 
-**A short circuit.** The current reaches 16 A, and a latch turns every MOSFET off until power is cycled.
+**A short circuit.** The current rises at up to 48 V / 100 µH = 0.48 A/µs, so it needs at least 33 µs to reach 16 A. Then a latch turns every MOSFET off until power is cycled.
 
 ![Short circuit](img/short-circuit.png)
 
@@ -92,9 +96,9 @@ Run them all with `python scripts/run.py inverter`.
 
 ![Tolerance](img/tolerance.png)
 
-**Real MOSFETs.** With 5 nH of stray inductance, the ringing stays below 80% of the 100 V rating.
+**Real MOSFETs.** With 5 nH of stray inductance, the voltage peak is 51 V, on a 48 V supply and 100 V MOSFETs. The gate of a MOSFET that is off must also stay low while its partner switches. The first version failed that test: see [how it was fixed](design-review.md#gate-drive-and-snubbers).
 
-![Switch nodes](img/switch-node.png)
+![Voltage across the MOSFETs](img/switch-node.png)
 
 ## Go deeper
 
@@ -104,6 +108,15 @@ Run them all with `python scripts/run.py inverter`.
 ## Try it
 
 1. The latch trips if an empty 11.8 mF capacitor is connected. `rectifier-load.asc` avoids this by starting the capacitor charged to 30 V (`V10`). Design a soft start for `V3` that makes the trick unnecessary.
-2. Raise the supply to 56 V and lower it to 42 V. At which voltage does the sine begin to clip?
-3. Remove `R9`, the damping. Watch the load step again.
+2. Lower the 48 V supply (`V5`) in steps. At which voltage does the sine begin to clip? What happens at 56 V?
+3. Remove the damping: set `R9` to 1 GΩ in `load-step.asc`. Watch the load step again.
 4. Change the design to 60 Hz. Which parts change, and which do not?
+
+<details><summary>Answers</summary>
+
+1. Make the reference grow slowly. Replace `V3` with a behavioural source, `V=2.015*sin(2*pi*50*time)*min(1,time/0.5)`, set `V10` to 0 and simulate 560 ms. With a ramp of 0.5 s the current peaks at 15.3 A and the latch holds. With 0.3 s it trips. In a real design choose a longer ramp, because 15.3 A leaves almost no margin.
+2. At about 35 V. There `ctl` reaches the 2.5 V top of the triangle, and the bridge cannot give more. Distortion is 0.11% at 36 V, 0.26% at 34 V and 2% at 33 V. At 56 V the output is unchanged: the loop lowers `ctl` from 2.1 V to 1.9 V.
+3. Before the step, with no load, the output already carries an 11 kHz wobble of about 1.5 V peak to peak, because the loop is unstable. After the step it takes 180 µs to recover instead of 57 µs. The load then adds enough damping to calm it.
+4. Only the sine changes. In the Wien bridge, `R1` and `R2` of [lesson 12](../../2-power/12-sine-and-triangle) go from 31.8k to 26.5k. The filter, the control loop, the PWM and the power stage stay the same, because 60 Hz is still far below the 8 kHz crossover. Distortion stays at 0.1%.
+
+</details>

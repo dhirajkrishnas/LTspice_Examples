@@ -27,7 +27,9 @@ Real switches take time to turn off, so each one must wait before it turns on.
 
 ![Dead-time circuit](img/dead-time.svg)
 
-- Turning **on**, the signal must charge `C1` through `R1`, which is slow: $RC\ln\frac{5}{5-3} = 0.92 \times 220\text{ ns} = 202$ ns.
+`A2` and `A3` are **Schmitt triggers**: their output goes high when the input rises past 3 V, and low when it falls past 2 V.
+
+- Turning **on**, the signal must charge `C1` through `R1`, which is slow. From 0 to 3 V takes $RC\ln\frac{5}{5-3} = 0.92 \times 220\text{ ns} = 202$ ns.
 - Turning **off**, `D1` empties `C1` at once.
 
 ![Dead time](img/dead-time.png)
@@ -61,8 +63,16 @@ Always look at the gate signals with the 48 V supply **off**.
 
 ## Try it
 
-1. A real 74HC14 may switch anywhere from about 45% to 70% of its supply. What range of dead time does that give?
-2. Set the sine to 2.7 V, taller than the triangle. What happens to the output?
-3. Give both legs the same sine. What is the output, and why?
+1. A real 74HC14 may switch anywhere from about 35% to 70% of its supply. What range of dead time does that give?
+2. Set both sines (`V1` and `V2`) to 2.7 V, taller than the triangle. What happens to the output?
+3. Give both legs the same sine: remove the minus sign in `V2`. What is the output, and why?
+
+<details><summary>Answers</summary>
+
+1. 95 to 265 ns, from $220\text{ ns} \times \ln\frac{1}{1-0.35}$ and $220\text{ ns} \times \ln\frac{1}{1-0.7}$. LTspice gives 83 to 270 ns. Choose R and C so that the **shortest** case is still safe for your MOSFETs.
+2. For a quarter of the time the sine is above the triangle. The pulses then stop, and the output stays at +48 V or −48 V. The tops are flat, so the 50 Hz part is 50.6 V instead of $\frac{2.7}{2.5} \times 48 = 51.8$ V, and harmonics appear at 150 Hz (1.1 V) and above. This is **overmodulation**.
+3. Zero. Both legs switch at the same moments, so the load always sees the same voltage at both ends.
+
+</details>
 
 **Next:** [14 · Half-bridge](../14-half-bridge)

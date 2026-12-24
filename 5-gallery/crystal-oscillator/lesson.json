@@ -11,6 +11,13 @@
           "tol": 0.1
         },
         {
+          "m": "above",
+          "what": "Distance above 8 MHz",
+          "unit": "Hz",
+          "hand": 3750,
+          "tol": 15
+        },
+        {
           "m": "tstart",
           "what": "Time to start",
           "unit": "s",

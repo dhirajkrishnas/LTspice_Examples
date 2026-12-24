@@ -15,6 +15,18 @@
           "what": "Highest voltage before",
           "unit": "V",
           "min": 2
+        },
+        {
+          "m": "h6",
+          "what": "6th harmonic after the diodes",
+          "unit": "%",
+          "min": 3
+        },
+        {
+          "m": "h6dry",
+          "what": "6th harmonic before",
+          "unit": "%",
+          "max": 0.5
         }
       ]
     }

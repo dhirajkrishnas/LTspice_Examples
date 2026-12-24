@@ -27,7 +27,7 @@ Open `rc-step.asc` and press **Run** (Alt+R). Click the `in` and `out` wires to 
 
 ![Step response](img/step.png)
 
-`rc-sweep.asc` is the same circuit with a different command. Only two things changed:
+`rc-sweep.asc` is the same circuit with a different command. Apart from the `.meas` and `.options` lines, only two things changed:
 
 | | Over time | Over frequency |
 |---|---|---|
@@ -50,9 +50,36 @@ Open `rc-step.asc` and press **Run** (Alt+R). Click the `in` and `out` wires to 
 | Phase at that frequency | -45° | **-44.9°** | ±1% of hand value | ✅ |
 <!-- /results -->
 
+## Draw it yourself
+
+Now build `rc-step.asc` from an empty page. `Esc` ends each step, and `Ctrl+Z` undoes a mistake.
+
+![The circuit to draw](img/rc-step.svg)
+
+1. **File** → **New Schematic** (`Ctrl+N`). Save it with `Ctrl+S` in a folder of your own.
+2. Press `V` and click to place the source on the left.
+3. Press `R`, then `Ctrl+R` to turn the resistor on its side, and place `R1`. Place `R2` upright on the right.
+4. Press `C` and place `C1` between them.
+5. Press `G` and put a ground under `V1`, `C1` and `R2`. LTspice needs one node called ground to measure voltages from.
+6. Press `W` and draw the wires. Click where a wire starts, at each corner, and where it ends.
+7. Press `N`, type `in`, and click the wire between `V1` and `R1`. Do the same with `out` on the wire after `R1`.
+8. Set the values. Right-click the text `R`, `C` or `V` next to each part and type over it:
+
+   | Part | Value |
+   |---|---|
+   | `R1` | `1k` |
+   | `R2` | `1Meg` |
+   | `C1` | `100n` |
+   | `V1` | `PULSE(0 1 0 1u 1u 2m)`: from 0 V to 1 V, no delay, 1 µs to rise, 1 µs to fall, 2 ms high |
+
+9. Press `.`, type `.tran 1.5m`, and click an empty spot to place it. Add `.meas tran tau WHEN V(out)=0.632` the same way.
+10. Press `Alt+R` to run, then click the `out` wire. You should see the curve above, and `Ctrl+L` should show `tau` at 101 µs.
+
+If it does not run, press `Ctrl+U`. LTspice then marks every pin that is not connected.
+
 ## Find the bug
 
-`bug.asc` looks identical, but almost nothing comes out. Open it, run it, and find the one wrong character
+`bug.asc` looks identical, but almost nothing comes out. Open it, run it, and find the one wrong value
 before you look below.
 
 <details><summary>Answer</summary>
@@ -71,8 +98,16 @@ circuit. One megohm is written `1Meg`. This catches nearly everyone once.
 
 ## Try it
 
-1. Make `C1` ten times bigger. Predict both $\tau$ and $f_c$ first.
+1. Make `C1` ten times bigger in both files. Predict $\tau$ and $f_c$ first. In `rc-step.asc`, also change `2m` to `20m` in the source and use `.tran 15m`.
 2. Swap `R1` and `C1`. What kind of filter is it now?
-3. Set `R2` to `1k`. Why do the gain **and** the corner frequency change?
+3. Set `R2` to `1k` in `rc-sweep.asc`. Why do the gain **and** the corner frequency change? The `fc` line looks for 0.707, which the output never reaches now, so change `1/sqrt(2)` to `gain/sqrt(2)` in it.
+
+<details><summary>Answers</summary>
+
+1. $\tau$ is 1 ms and $f_c$ is 159 Hz. Ten times the charge has to pass through the same `R1`, so everything is ten times slower.
+2. A **high-pass** filter. The capacitor now blocks slow signals, so the gain is 0.0063 at 10 Hz and almost 1 at 100 kHz. The corner stays at 1593 Hz, but the phase there is +45°.
+3. The gain at 10 Hz is 0.5, because two equal resistors halve the input. The corner moves up to 3183 Hz: the capacitor sees $R_1 \parallel R_2 = 500$ Ω, half of what it saw before.
+
+</details>
 
 **Next:** [01 · Circuit basics](../01-circuit-basics)

@@ -23,7 +23,9 @@ $$R_v = \underbrace{\frac{48}{2.5}}_{\text{bridge gain}} \times \underbrace{0.1}
 
 $$T(s) = \frac{19.2 \times 3.57 \times 0.0592}{1 + sR_vC + s^2LC}\left(1 + \frac{1}{sR_7C_1}\right)$$
 
-Setting $|T| = 1$ gives a crossover of **8 kHz** with **64°** of phase margin. That is 160 times faster than the 50 Hz sine, and 10 times slower than the 80 kHz ripple.
+The factors are the bridge gain (48/2.5), $K_p$ and the output sensing (10k/169k). Setting $|T| = 1$ gives a crossover of **8 kHz** with **65°** of phase margin. That is 160 times faster than the 50 Hz sine, and 10 times slower than the 80 kHz ripple.
+
+The sensing also sets the output: a reference of 2.015 V peak gives 2.015 × 16.9 = 34 V peak, which is 24 V rms.
 
 ## Step 3: check it, twice
 
@@ -48,11 +50,11 @@ LTspice can do this for you: its `fra` part with the `.fra` command injects the 
 | Quantity | By hand | LTspice | Pass if | |
 |---|---:|---:|---|---|
 | Voltage loop crossover, no load | 8 kHz | **7.93 kHz** | ±5% of hand value | ✅ |
-| Voltage loop phase margin, no load | 64° | **64.1°** | ±5% of hand value | ✅ |
+| Voltage loop phase margin, no load | 65° | **64.1°** | ±5% of hand value | ✅ |
 | Voltage loop phase margin, full load | – | **73.3°** | at least 60° | ✅ |
 | Phase margin of both loops together, worst case | – | **60.2°** | at least 50° | ✅ |
-| Crossover measured on the switching circuit | 6.8 kHz | **6.74 kHz** | ±8% of hand value | ✅ |
-| Phase margin measured on the switching circuit | 73° | **73.2°** | ±8% of hand value | ✅ |
+| Crossover measured on the switching circuit | 6.8 kHz (averaged model) | **6.74 kHz** | ±8% of hand value | ✅ |
+| Phase margin measured on the switching circuit | 73° (averaged model) | **73.2°** | ±8% of hand value | ✅ |
 | Output | 24 V | **24 V** | ±1% of hand value | ✅ |
 | Distortion | – | **0.0998%** | at most 0.5% | ✅ |
 <!-- /results -->
@@ -70,8 +72,16 @@ negative resistance: it feeds the ringing. Swapping two transformer wires is one
 
 ## Try it
 
-1. Remove the damping: set `R9` to 1 GΩ. What is the phase margin now? What would you have to do to $K_p$?
-2. Double $K_p$. The error halves. What happens to the phase margin of the total loop?
-3. The 48 V supply rises to 56 V. The bridge gain rises with it. Is the loop still stable?
+1. Remove the damping: set `R9` to 1 GΩ in `voltage-loop.asc`. What is the phase margin now? How slow must the loop become before it is stable without a load?
+2. Double the loop gain in `total-loop.asc`: `R7` to 71.4k and `C1` to 5n. The error halves. What happens to the phase margin?
+3. The 48 V supply rises to 56 V (change it in both `B1` and `B2`). The bridge gain rises with it. Is the loop still stable?
+
+<details><summary>Answers</summary>
+
+1. 15° at full load and −3° without a load, so it oscillates at about 11 kHz. A smaller $K_p$ alone is not enough, because the integrator still meets the tall filter peak at 5 kHz. It takes almost no $K_p$ **and** a `C1` of about 330 nF. The crossover is then 55 Hz, useless for a 50 Hz sine.
+2. The worst case falls from 60° to 44°, and the crossover rises from 15 kHz to 18 kHz. It still works, but 45° is the usual minimum, before any part tolerance.
+3. Yes. The gain is 17% higher, but so is the damping resistance. The worst case of the total loop is 63°, with the crossover at 16.9 kHz instead of 15.1 kHz.
+
+</details>
 
 **Next:** [16 · Filters, noise and heat](../16-emi-and-heat)

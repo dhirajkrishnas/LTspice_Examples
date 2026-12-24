@@ -36,6 +36,7 @@ Now use the shortcut on a circuit that is slow to solve any other way: a bridge 
 
 Remove `R5`. The two sides sit at 5.000 V and $10 \times \frac{1.1}{2.1} = 5.238$ V, so $V_{th} = 0.238$ V. The two sides
 look like $500 + 523.8 = 1023.8$ Ω. Put the meter back: $I = \frac{0.238}{1023.8 + 10000} = 21.6$ µA.
+It flows from `b` into `a`, and lifts the left node by $21.6\,\text{µA} \times 500\,\Omega = 11$ mV, to 5.011 V.
 
 ## Simulate
 
@@ -63,7 +64,7 @@ In `bug.asc` the output **rises** as the load takes more current. What is wrong?
 
 <details><summary>Answer</summary>
 
-`I1` is upside down, so it pushes current into the output instead of drawing it out. In SPICE, positive current enters
+`I1` is upside down, so it pushes current into the output instead of drawing it out. At 4 mA the output reaches 6 V, not 0 V. In SPICE, positive current enters
 the first terminal of a source and leaves from the second. The arrow on the symbol shows the direction. For the same reason, the current of a battery that is delivering power reads as negative.
 
 </details>
@@ -72,6 +73,14 @@ the first terminal of a source and leaves from the second. The arrow on the symb
 
 1. Change `R2` to 3 kΩ. Predict $V_{th}$, $R_{th}$ and the best load before you run it.
 2. In the bridge, what value of `R4` makes the meter read zero? Check it.
-3. Add `.tf V(out) V1` to `thevenin.asc` in place of the `.dc` line. LTspice reports the output resistance directly.
+3. Add `.tf V(out) V1` to `thevenin.asc` in place of the `.dc` line. What does LTspice report?
+
+<details><summary>Answers</summary>
+
+1. $V_{th} = 6$ V and $R_{th} = 3k \parallel 3k = 1.5$ kΩ. The best load is also 1.5 kΩ: it takes 2 mA at 3 V, which is 6 mW.
+2. 1 kΩ. Then both sides divide by the same ratio, `a` and `b` both sit at 5 V, and no current flows. This is a **balanced** bridge.
+3. An output resistance of 750 Ω, which is $R_{th}$. It also gives the gain from `V1` to the output, 0.25, and the resistance that `V1` sees, 4 kΩ.
+
+</details>
 
 **Next:** [02 · RLC and damping](../02-rlc-and-damping)

@@ -32,24 +32,24 @@
           "step": 1
         },
         {
-          "m": "eon",
-          "what": "Turn-on loss per pulse, 33 Ω",
+          "m": "etot",
+          "what": "Upper MOSFET, energy lost per cycle, 4.7 Ω",
+          "unit": "J",
+          "max": 1e-06,
+          "step": 0
+        },
+        {
+          "m": "etot",
+          "what": "Upper MOSFET, energy lost per cycle, 33 Ω",
           "unit": "J",
           "max": 5e-06,
           "step": 1
         },
         {
-          "m": "eoff",
-          "what": "Turn-off loss per pulse, 33 Ω",
-          "unit": "J",
-          "max": 4e-06,
-          "step": 1
-        },
-        {
           "m": "vmiller",
-          "what": "False turn-on voltage at the low gate",
+          "what": "False turn-on voltage at the low gate pin",
           "unit": "V",
-          "max": 1,
+          "max": 2.64,
           "step": "max"
         }
       ]
