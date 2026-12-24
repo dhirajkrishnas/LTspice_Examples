@@ -1,0 +1,53 @@
+{
+  "title": "How long does the battery last?",
+  "sims": {
+    "battery.asc": {
+      "checks": [
+        {
+          "m": "hours",
+          "what": "Running time",
+          "unit": "h",
+          "hand": 22.5,
+          "tol": 10
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "discharge.png",
+      "xscale": 0.0002777777777777778,
+      "xlabel": "Time (hours)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(cell)",
+              ""
+            ]
+          ],
+          "lines_at": "left",
+          "label": "Battery voltage (V)",
+          "title": "From full to 3.3 V",
+          "lines": [
+            [
+              3.3,
+              "the device stops here"
+            ]
+          ]
+        },
+        {
+          "y": [
+            [
+              "V(soc)",
+              ""
+            ]
+          ],
+          "scale": 100,
+          "label": "Charge left (%)"
+        }
+      ],
+      "file": "battery.asc"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Photodiode amplifier",
+  "sims": {
+    "photodiode-amplifier.asc": {
+      "checks": [
+        {
+          "m": "over",
+          "what": "Overshoot with 0.4 pF",
+          "unit": "%",
+          "min": 15,
+          "step": 0
+        },
+        {
+          "m": "over",
+          "what": "Overshoot with 0.8 pF",
+          "unit": "%",
+          "max": 12,
+          "step": 1
+        },
+        {
+          "m": "vfinal",
+          "what": "Output for 1 µA",
+          "unit": "V",
+          "hand": 1,
+          "tol": 2,
+          "step": 1
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "pulse.png",
+      "xscale": 1000000.0,
+      "xlabel": "Time (µs)",
+      "steps": [
+        "0.4 pF",
+        "0.8 pF"
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Output (V)",
+          "title": "A flash of light, with two values of C2"
+        }
+      ],
+      "file": "photodiode-amplifier.asc"
+    }
+  ]
+}

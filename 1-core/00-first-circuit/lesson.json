@@ -1,0 +1,118 @@
+{
+  "title": "First circuit: an RC low-pass filter",
+  "sims": {
+    "rc-step.asc": {
+      "checks": [
+        {
+          "m": "tau",
+          "what": "Time to reach 63.2%",
+          "unit": "s",
+          "hand": 0.0001,
+          "tol": 2
+        },
+        {
+          "m": "vfinal",
+          "what": "Final output",
+          "unit": "V",
+          "hand": 0.999,
+          "tol": 0.2
+        }
+      ]
+    },
+    "rc-sweep.asc": {
+      "checks": [
+        {
+          "m": "gain",
+          "what": "Gain at 10 Hz",
+          "unit": "V/V",
+          "hand": 0.999,
+          "tol": 0.2
+        },
+        {
+          "m": "fc",
+          "what": "-3 dB frequency",
+          "unit": "Hz",
+          "hand": 1593,
+          "tol": 1
+        },
+        {
+          "m": "phase",
+          "what": "Phase at that frequency",
+          "unit": "°",
+          "hand": -45,
+          "tol": 1
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "rc-sweep.asc",
+    "caught_by": [
+      "gain",
+      "fc"
+    ]
+  },
+  "plots": [
+    {
+      "out": "step.png",
+      "file": "rc-step.asc",
+      "x": [
+        0,
+        1
+      ],
+      "xscale": 1000.0,
+      "xlabel": "Time (ms)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(in)",
+              "input"
+            ],
+            [
+              "V(out)",
+              "output"
+            ]
+          ],
+          "label": "Voltage (V)",
+          "title": "The output needs about 0.1 ms to follow a step"
+        }
+      ]
+    },
+    {
+      "out": "sweep.png",
+      "file": "rc-sweep.asc",
+      "kind": "ac",
+      "xlabel": "Frequency (Hz)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Gain (dB)",
+          "title": "Flat below 1.6 kHz, then ten times less for each ten times in frequency",
+          "lines": [
+            [
+              -3,
+              "-3 dB"
+            ]
+          ]
+        },
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Phase (°)",
+          "phase": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "title": "How hot does the MOSFET get?",
+  "sims": {
+    "mosfet-temperature.asc": {
+      "checks": [
+        {
+          "m": "tj",
+          "what": "Hottest silicon temperature",
+          "unit": "°C",
+          "max": 150
+        },
+        {
+          "m": "energy",
+          "what": "Heat in the MOSFET",
+          "unit": "J",
+          "hand": 0.25,
+          "tol": 15
+        },
+        {
+          "m": "imax",
+          "what": "Peak inrush current",
+          "unit": "A",
+          "hand": 2.6,
+          "tol": 20
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "temperature.png",
+      "xscale": 1000.0,
+      "xlabel": "Time (ms)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Output (V)",
+          "title": "A controlled turn-on"
+        },
+        {
+          "y": [
+            [
+              "(V(vdd)-V(out))*I(R1)",
+              ""
+            ]
+          ],
+          "label": "Power (W)"
+        },
+        {
+          "y": [
+            [
+              "V(tj)",
+              "silicon"
+            ],
+            [
+              "V(tc)",
+              "case"
+            ]
+          ],
+          "label": "Temperature (°C)"
+        }
+      ],
+      "file": "mosfet-temperature.asc"
+    }
+  ]
+}

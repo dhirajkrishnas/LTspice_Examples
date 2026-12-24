@@ -1,0 +1,108 @@
+{
+  "title": "Filters and driving an ADC",
+  "sims": {
+    "low-pass.asc": {
+      "checks": [
+        {
+          "m": "fc",
+          "what": "Corner frequency",
+          "unit": "Hz",
+          "hand": 9960.0,
+          "tol": 2
+        },
+        {
+          "m": "at100k",
+          "what": "Gain at 100 kHz",
+          "unit": "V/V",
+          "hand": 0.0099,
+          "tol": 5
+        }
+      ]
+    },
+    "adc-input.asc": {
+      "checks": [
+        {
+          "m": "kick",
+          "what": "Dip when the ADC samples, R = 300 Ω",
+          "unit": "V",
+          "hand": 0.1165,
+          "tol": 6,
+          "step": 1
+        },
+        {
+          "m": "err",
+          "what": "Error after 1 µs, R = 300 Ω",
+          "unit": "V",
+          "hand": 0.0046,
+          "tol": 12,
+          "step": 1
+        },
+        {
+          "m": "err",
+          "what": "Error after 1 µs, R = 100 Ω",
+          "unit": "V",
+          "max": 0.0006,
+          "step": 0
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "low-pass.asc",
+    "caught_by": [
+      "fc"
+    ]
+  },
+  "plots": [
+    {
+      "out": "filter.png",
+      "file": "low-pass.asc",
+      "kind": "ac",
+      "xlabel": "Frequency (Hz)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Gain (dB)",
+          "title": "Flat to 10 kHz, then 100 times less for each ten times in frequency"
+        }
+      ]
+    },
+    {
+      "out": "kickback.png",
+      "file": "adc-input.asc",
+      "xscale": 1000000.0,
+      "x": [
+        1.8,
+        3.2
+      ],
+      "xlabel": "Time (µs)",
+      "steps": [
+        "R = 100 Ω",
+        "R = 300 Ω",
+        "R = 1 kΩ"
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(pin)",
+              ""
+            ]
+          ],
+          "label": "ADC pin (V)",
+          "title": "The ADC pulls its input down; the filter has 1 µs to recover",
+          "ylim": [
+            3.87,
+            4.01
+          ]
+        }
+      ]
+    }
+  ]
+}

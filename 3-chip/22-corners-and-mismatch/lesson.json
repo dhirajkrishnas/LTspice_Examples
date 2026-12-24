@@ -1,0 +1,62 @@
+{
+  "title": "Corners, mismatch and layout",
+  "sims": {
+    "before.asc": {
+      "checks": []
+    },
+    "corners.asc": {
+      "checks": [
+        {
+          "m": "gain",
+          "what": "Lowest gain of 20 cases",
+          "unit": "dB",
+          "min": 60,
+          "step": "min"
+        },
+        {
+          "m": "gbw",
+          "what": "Lowest gain-bandwidth of 20 cases",
+          "unit": "Hz",
+          "min": 7000000.0,
+          "step": "min"
+        },
+        {
+          "m": "pm",
+          "what": "Lowest phase margin of 20 cases",
+          "unit": "°",
+          "min": 60,
+          "step": "min"
+        }
+      ]
+    },
+    "mismatch.asc": {
+      "checks": [
+        {
+          "m": "spread",
+          "what": "Input offset, one sigma of 40 chips",
+          "unit": "V",
+          "hand": 0.005,
+          "tol": 30
+        }
+      ]
+    },
+    "layout.asc": {
+      "checks": [
+        {
+          "m": "iout",
+          "what": "Copied current with a wide ground wire",
+          "unit": "A",
+          "hand": 0.001,
+          "tol": 2
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "layout.asc",
+    "caught_by": [
+      "iout"
+    ]
+  }
+}

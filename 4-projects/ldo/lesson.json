@@ -1,0 +1,245 @@
+{
+  "title": "1.8 V regulator on a chip",
+  "sims": {
+    "ldo.asc": {
+      "checks": [
+        {
+          "m": "v0",
+          "what": "Output, no load",
+          "unit": "V",
+          "hand": 1.8,
+          "tol": 1
+        },
+        {
+          "m": "load",
+          "what": "Drop from no load to 4 mA",
+          "unit": "%",
+          "max": 1
+        },
+        {
+          "m": "iq",
+          "what": "Current used by the chip itself",
+          "unit": "A",
+          "max": 0.00012
+        },
+        {
+          "m": "dip",
+          "what": "Dip when 4 mA is switched on in 1 µs",
+          "unit": "V",
+          "max": 0.15
+        },
+        {
+          "m": "over",
+          "what": "Overshoot when it is switched off",
+          "unit": "V",
+          "max": 0.18
+        },
+        {
+          "m": "ton",
+          "what": "Time to start",
+          "unit": "s",
+          "max": 3e-05
+        }
+      ]
+    },
+    "supply.asc": {
+      "checks": [
+        {
+          "m": "vmin",
+          "what": "Lowest supply at 4 mA",
+          "unit": "V",
+          "max": 2.5
+        },
+        {
+          "m": "line",
+          "what": "Change per volt of supply",
+          "unit": "V",
+          "max": 0.005
+        }
+      ]
+    },
+    "stability.asc": {
+      "checks": [
+        {
+          "m": "pm",
+          "what": "Lowest phase margin, 0 to 4 mA, 0 to 20 pF",
+          "unit": "°",
+          "min": 55,
+          "step": "min"
+        },
+        {
+          "m": "gain",
+          "what": "Lowest loop gain",
+          "unit": "dB",
+          "min": 55,
+          "step": "min"
+        }
+      ]
+    },
+    "stability-corners.asc": {
+      "checks": [
+        {
+          "m": "pm",
+          "what": "Lowest phase margin of 20 corner cases",
+          "unit": "°",
+          "min": 50,
+          "step": "min"
+        }
+      ]
+    },
+    "accuracy-corners.asc": {
+      "checks": [
+        {
+          "m": "v",
+          "what": "Lowest output of 20 corner cases, 4 mA",
+          "unit": "V",
+          "min": 1.746,
+          "step": "min"
+        },
+        {
+          "m": "v",
+          "what": "Highest output of 20 corner cases, 4 mA",
+          "unit": "V",
+          "max": 1.854,
+          "step": "max"
+        }
+      ]
+    },
+    "accuracy-mismatch.asc": {
+      "checks": [
+        {
+          "m": "spread",
+          "what": "Spread between chips (standard deviation)",
+          "unit": "%",
+          "max": 2
+        }
+      ]
+    },
+    "ripple.asc": {
+      "checks": [
+        {
+          "m": "p1k",
+          "what": "Supply rejection at 1 kHz",
+          "unit": "dB",
+          "min": 55
+        },
+        {
+          "m": "p100k",
+          "what": "Supply rejection at 100 kHz",
+          "unit": "dB",
+          "min": 20
+        }
+      ]
+    },
+    "noise.asc": {
+      "checks": [
+        {
+          "m": "total",
+          "what": "Output noise, 10 Hz to 100 kHz",
+          "unit": "V",
+          "max": 0.0004
+        }
+      ]
+    },
+    "short-circuit.asc": {
+      "checks": [
+        {
+          "m": "ishort",
+          "what": "Current into a short circuit",
+          "unit": "A",
+          "max": 0.015
+        },
+        {
+          "m": "back",
+          "what": "Output after the short is removed",
+          "unit": "V",
+          "hand": 1.8,
+          "tol": 1
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "load-step.png",
+      "file": "ldo.asc",
+      "xscale": 1000000.0,
+      "xlabel": "Time (µs)",
+      "x": [
+        0,
+        80
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(vdd)",
+              "supply"
+            ],
+            [
+              "V(vref)",
+              "reference"
+            ],
+            [
+              "V(out)",
+              "output"
+            ]
+          ],
+          "label": "Voltage (V)",
+          "title": "Start-up, then a load step to 4 mA and back",
+          "cols": 3,
+          "ylim": [
+            0,
+            4.2
+          ]
+        },
+        {
+          "y": [
+            [
+              "I(I1)",
+              ""
+            ]
+          ],
+          "scale": 1000.0,
+          "label": "Load (mA)"
+        }
+      ]
+    },
+    {
+      "out": "short-circuit.png",
+      "file": "short-circuit.asc",
+      "xscale": 1000000.0,
+      "xlabel": "Time (µs)",
+      "x": [
+        10,
+        60
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Output (V)",
+          "title": "Short circuit at 20 µs, removed at 40 µs"
+        },
+        {
+          "y": [
+            [
+              "I(R1)",
+              ""
+            ]
+          ],
+          "scale": 1000.0,
+          "ylim": [
+            0,
+            15
+          ],
+          "label": "Short-circuit current (mA)"
+        }
+      ]
+    }
+  ]
+}

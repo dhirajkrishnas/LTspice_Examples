@@ -1,0 +1,100 @@
+{
+  "title": "Sensing voltage and current",
+  "sims": {
+    "difference-amp.asc": {
+      "checks": [
+        {
+          "m": "vsense",
+          "what": "34 V across the input",
+          "unit": "V",
+          "hand": -2.012,
+          "tol": 1,
+          "step": 0
+        },
+        {
+          "m": "vsense",
+          "what": "24 V on both inputs, matched resistors",
+          "unit": "V",
+          "min": -0.002,
+          "max": 0.002,
+          "step": 1
+        },
+        {
+          "m": "vsense",
+          "what": "24 V on both inputs, one resistor 1% off",
+          "unit": "V",
+          "hand": 0.0134,
+          "tol": 8,
+          "step": 2
+        }
+      ]
+    },
+    "current-transformer.asc": {
+      "checks": [
+        {
+          "m": "vpeak",
+          "what": "Current transformer, 5 A",
+          "unit": "V",
+          "hand": 0.5,
+          "tol": 2
+        }
+      ]
+    },
+    "transformer-sweep.asc": {
+      "checks": [
+        {
+          "m": "fc",
+          "what": "Lowest usable frequency",
+          "unit": "Hz",
+          "hand": 159,
+          "tol": 2
+        }
+      ]
+    },
+    "shunt.asc": {
+      "checks": [
+        {
+          "m": "gain",
+          "what": "Shunt amplifier",
+          "unit": "V/A",
+          "hand": 0.1009,
+          "tol": 1
+        },
+        {
+          "m": "ploss",
+          "what": "Power burned in the shunt at 16 A",
+          "unit": "W",
+          "hand": 2.56,
+          "tol": 1
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "current-transformer.asc",
+    "caught_by": [
+      "vpeak"
+    ]
+  },
+  "plots": [
+    {
+      "out": "transformer.png",
+      "file": "transformer-sweep.asc",
+      "kind": "ac",
+      "xlabel": "Frequency (Hz)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(vsense)",
+              ""
+            ]
+          ],
+          "label": "Output for 1 A (dBV)",
+          "title": "A current transformer passes 100 mV per amp above 160 Hz, and nothing at DC"
+        }
+      ]
+    }
+  ]
+}

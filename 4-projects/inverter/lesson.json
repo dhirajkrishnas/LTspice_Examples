@@ -1,0 +1,228 @@
+{
+  "title": "Project: 100 VA pure-sine inverter",
+  "sims": {
+    "inverter.asc": {
+      "checks": [
+        {
+          "m": "vrms",
+          "what": "Output voltage at 100 VA",
+          "unit": "V",
+          "hand": 24,
+          "tol": 2
+        },
+        {
+          "m": "regulation",
+          "what": "Change from no load to full load",
+          "unit": "%",
+          "min": -1,
+          "max": 1
+        },
+        {
+          "m": "thd",
+          "what": "Distortion, 100 VA resistive load",
+          "unit": "%",
+          "max": 1
+        },
+        {
+          "m": "thd_idle",
+          "what": "Distortion, no load",
+          "unit": "%",
+          "max": 1
+        },
+        {
+          "m": "ipk",
+          "what": "Peak inductor current",
+          "unit": "A",
+          "hand": 6.6,
+          "tol": 5
+        }
+      ]
+    },
+    "rectifier-load.asc": {
+      "checks": [
+        {
+          "m": "thd",
+          "what": "Distortion, 100 VA rectifier load",
+          "unit": "%",
+          "max": 5
+        },
+        {
+          "m": "ipk",
+          "what": "Peak current, rectifier load",
+          "unit": "A",
+          "max": 15
+        }
+      ]
+    },
+    "load-step.asc": {
+      "checks": [
+        {
+          "m": "recovery",
+          "what": "Recovery after a 0 to 100% load step",
+          "unit": "s",
+          "max": 0.0002
+        }
+      ]
+    },
+    "short-circuit.asc": {
+      "checks": [
+        {
+          "m": "trip",
+          "what": "Time to turn off after a short circuit",
+          "unit": "s",
+          "max": 5e-05
+        },
+        {
+          "m": "ifault",
+          "what": "Peak fault current",
+          "unit": "A",
+          "hand": 16,
+          "tol": 10
+        },
+        {
+          "m": "after",
+          "what": "Current 1 ms later",
+          "unit": "A",
+          "max": 0.01
+        }
+      ]
+    },
+    "tolerance.asc": {
+      "checks": [
+        {
+          "m": "pm",
+          "what": "Lowest phase margin of 100 builds",
+          "unit": "°",
+          "min": 45,
+          "step": "min"
+        }
+      ]
+    },
+    "power-stage.asc": {
+      "checks": [
+        {
+          "m": "vpeak",
+          "what": "Highest MOSFET voltage",
+          "unit": "V",
+          "max": 80,
+          "step": "max"
+        },
+        {
+          "m": "eff",
+          "what": "Power stage efficiency at the peak of the sine",
+          "unit": "%",
+          "min": 97,
+          "step": 2
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "output.png",
+      "file": "inverter.asc",
+      "xscale": 1000.0,
+      "x": [
+        20,
+        40
+      ],
+      "xlabel": "Time (ms)",
+      "pick": [
+        0
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(oa)-V(ob)",
+              ""
+            ]
+          ],
+          "label": "Output (V)",
+          "title": "100 VA: 24 V rms with 0.1% distortion"
+        },
+        {
+          "y": [
+            [
+              "I(L1)",
+              ""
+            ]
+          ],
+          "label": "Inductor current (A)"
+        }
+      ]
+    },
+    {
+      "out": "rectifier.png",
+      "file": "rectifier-load.asc",
+      "xscale": 1000.0,
+      "x": [
+        20,
+        40
+      ],
+      "xlabel": "Time (ms)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(oa)-V(ob)",
+              ""
+            ]
+          ],
+          "label": "Output (V)",
+          "title": "The sine survives the sharp current pulses of a power supply"
+        },
+        {
+          "y": [
+            [
+              "I(R14)",
+              ""
+            ]
+          ],
+          "label": "Load current (A)"
+        }
+      ]
+    },
+    {
+      "out": "switch-node.png",
+      "file": "power-stage.asc",
+      "xscale": 1000000.0,
+      "x": [
+        0,
+        50
+      ],
+      "xlabel": "Time (µs)",
+      "pick": [
+        2
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(a)",
+              "leg A"
+            ],
+            [
+              "V(b)",
+              "leg B"
+            ]
+          ],
+          "label": "Voltage (V)",
+          "title": "Real MOSFETs at the peak of the sine: both legs stay below 80 V",
+          "lines": [
+            [
+              80,
+              "80% of the rating"
+            ]
+          ],
+          "cols": 2,
+          "ylim": [
+            -5,
+            110
+          ],
+          "legend": "upper left"
+        }
+      ]
+    }
+  ]
+}

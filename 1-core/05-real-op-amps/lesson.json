@@ -1,0 +1,114 @@
+{
+  "title": "Real op-amps: bandwidth, slew rate and offset",
+  "sims": {
+    "gain.asc": {
+      "checks": [
+        {
+          "m": "gain",
+          "what": "Gain",
+          "unit": "V/V",
+          "hand": 10.09,
+          "tol": 0.5
+        },
+        {
+          "m": "bw",
+          "what": "Bandwidth",
+          "unit": "Hz",
+          "hand": 79000.0,
+          "tol": 25
+        }
+      ]
+    },
+    "big-signal.asc": {
+      "checks": [
+        {
+          "m": "vtop",
+          "what": "Output peak, 50 mV input",
+          "unit": "V",
+          "hand": 0.49,
+          "tol": 8,
+          "step": 0
+        },
+        {
+          "m": "vtop",
+          "what": "Output peak, 1 V input",
+          "unit": "V",
+          "hand": 3.1,
+          "tol": 25,
+          "step": 1
+        },
+        {
+          "m": "slew",
+          "what": "Fastest output, 1 V input",
+          "unit": "V/s",
+          "hand": 250000.0,
+          "tol": 25,
+          "step": 1
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "big-signal.asc",
+    "caught_by": [
+      "vtop",
+      "slew"
+    ]
+  },
+  "plots": [
+    {
+      "out": "gain.png",
+      "file": "gain.asc",
+      "kind": "ac",
+      "xlabel": "Frequency (Hz)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Gain (dB)",
+          "title": "Gain is flat, then falls as the op-amp runs out of bandwidth",
+          "lines": [
+            [
+              17.08,
+              "−3 dB"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "out": "slew.png",
+      "file": "big-signal.asc",
+      "xscale": 1000000.0,
+      "x": [
+        50,
+        200
+      ],
+      "xlabel": "Time (µs)",
+      "pick": [
+        1
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(in)*10.09",
+              "what it should be"
+            ],
+            [
+              "V(out)",
+              "what you get"
+            ]
+          ],
+          "label": "Voltage (V)",
+          "title": "A 10 V sine at 20 kHz comes out as a small triangle"
+        }
+      ]
+    }
+  ]
+}

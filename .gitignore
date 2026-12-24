@@ -1,0 +1,14 @@
+# Everything the runner generates goes here.
+build/
+
+# Files LTspice writes next to a schematic.
+*.raw
+*.log
+*.net
+*.db
+*.fft
+*.plt
+*.state
+*.wav
+__pycache__/
+.venv/

@@ -1,0 +1,121 @@
+{
+  "title": "Sine and triangle",
+  "sims": {
+    "sine.asc": {
+      "checks": [
+        {
+          "m": "freq",
+          "what": "Sine frequency",
+          "unit": "Hz",
+          "hand": 50,
+          "tol": 1
+        },
+        {
+          "m": "peak",
+          "what": "Sine peak",
+          "unit": "V",
+          "hand": 2,
+          "tol": 3
+        },
+        {
+          "m": "thd",
+          "what": "Sine distortion",
+          "unit": "%",
+          "max": 0.3
+        }
+      ]
+    },
+    "triangle.asc": {
+      "checks": [
+        {
+          "m": "freq",
+          "what": "Triangle frequency",
+          "unit": "Hz",
+          "hand": 40400.0,
+          "tol": 4
+        },
+        {
+          "m": "top",
+          "what": "Triangle top",
+          "unit": "V",
+          "hand": 2.5,
+          "tol": 12
+        },
+        {
+          "m": "bottom",
+          "what": "Triangle bottom",
+          "unit": "V",
+          "hand": -2.5,
+          "tol": 12
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "sine.asc",
+    "caught_by": [
+      "peak",
+      "thd"
+    ]
+  },
+  "plots": [
+    {
+      "out": "start-up.png",
+      "file": "sine.asc",
+      "x": [
+        0,
+        4
+      ],
+      "xlabel": "Time (s)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(sine)",
+              ""
+            ]
+          ],
+          "label": "Sine (V)",
+          "title": "The oscillator grows, overshoots, then settles at 2 V"
+        },
+        {
+          "y": [
+            [
+              "V(agc)",
+              ""
+            ]
+          ],
+          "label": "Control voltage (V)"
+        }
+      ]
+    },
+    {
+      "out": "triangle.png",
+      "file": "triangle.asc",
+      "xscale": 1000000.0,
+      "x": [
+        50,
+        150
+      ],
+      "xlabel": "Time (µs)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(tri)",
+              "triangle"
+            ],
+            [
+              "V(square)",
+              "comparator"
+            ]
+          ],
+          "label": "Voltage (V)",
+          "title": "The comparator flips each time the triangle nears ±2.5 V",
+          "cols": 2
+        }
+      ]
+    }
+  ]
+}

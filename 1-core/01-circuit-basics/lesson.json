@@ -1,0 +1,99 @@
+{
+  "title": "Circuit basics: Ohm, Kirchhoff and Thevenin",
+  "sims": {
+    "thevenin.asc": {
+      "checks": [
+        {
+          "m": "voc",
+          "what": "Open-circuit voltage",
+          "unit": "V",
+          "hand": 3,
+          "tol": 0.1
+        },
+        {
+          "m": "isc",
+          "what": "Short-circuit current",
+          "unit": "A",
+          "hand": 0.004,
+          "tol": 0.1
+        },
+        {
+          "m": "rth",
+          "what": "Thevenin resistance",
+          "unit": "Ω",
+          "hand": 750,
+          "tol": 0.1
+        },
+        {
+          "m": "pmax",
+          "what": "Most power the load can take",
+          "unit": "W",
+          "hand": 0.003,
+          "tol": 0.1
+        }
+      ]
+    },
+    "bridge.asc": {
+      "checks": [
+        {
+          "m": "imeter",
+          "what": "Current through the bridge",
+          "unit": "A",
+          "hand": 2.16e-05,
+          "tol": 0.5
+        },
+        {
+          "m": "va",
+          "what": "Left node with the meter connected",
+          "unit": "V",
+          "hand": 5.011,
+          "tol": 0.1
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "thevenin.asc",
+    "caught_by": [
+      "isc",
+      "rth"
+    ]
+  },
+  "plots": [
+    {
+      "out": "load-line.png",
+      "file": "thevenin.asc",
+      "kind": "dc",
+      "xscale": 1000.0,
+      "xlabel": "Load current (mA)",
+      "x": [
+        0,
+        4
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Output (V)",
+          "title": "The output voltage falls in a straight line as the load takes more current"
+        },
+        {
+          "y": [
+            [
+              "V(out)*I(I1)",
+              ""
+            ]
+          ],
+          "label": "Load power (mW)",
+          "scale": 1000.0,
+          "title": "Load power peaks at half the open-circuit voltage"
+        }
+      ]
+    }
+  ]
+}

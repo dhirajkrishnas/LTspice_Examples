@@ -1,0 +1,31 @@
+Version 4
+SymbolType CELL
+LINE Normal 48 16 48 0
+LINE Normal 20 16 48 16
+LINE Normal 48 96 48 80
+LINE Normal 20 80 48 80
+LINE Normal 20 8 20 88
+LINE Normal 12 16 12 80
+LINE Normal 2 48 0 48
+CIRCLE Normal 12 53 2 43
+LINE Normal 20 48 64 48
+LINE Normal 48 48 36 42
+LINE Normal 48 48 36 54
+WINDOW 0 76 26 Left 1
+WINDOW 3 76 74 Left 1
+SYMATTR Value w=1 l=0.15
+SYMATTR Prefix X
+SYMATTR SpiceModel sky130_fd_pr__pfet_01v8
+SYMATTR Description SKY130 1.8 V PMOS, sizes in micrometres
+PIN 48 96 NONE 0
+PINATTR PinName D
+PINATTR SpiceOrder 1
+PIN 0 48 NONE 0
+PINATTR PinName G
+PINATTR SpiceOrder 2
+PIN 48 0 NONE 0
+PINATTR PinName S
+PINATTR SpiceOrder 3
+PIN 64 48 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 4

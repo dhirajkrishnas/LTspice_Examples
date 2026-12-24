@@ -1,0 +1,37 @@
+{
+  "title": "A temperature sensor for 10 cents",
+  "sims": {
+    "temperature-sensor.asc": {
+      "checks": [
+        {
+          "m": "v25",
+          "what": "Output at 25 °C",
+          "unit": "V",
+          "hand": 1.65,
+          "tol": 1
+        },
+        {
+          "m": "v0",
+          "what": "Output at 0 °C",
+          "unit": "V",
+          "hand": 2.543,
+          "tol": 1
+        },
+        {
+          "m": "r25",
+          "what": "Output resistance at 25 °C",
+          "unit": "Ω",
+          "hand": 5000.0,
+          "tol": 1
+        },
+        {
+          "m": "r0",
+          "what": "Output resistance at 0 °C",
+          "unit": "Ω",
+          "hand": 7710.0,
+          "tol": 1
+        }
+      ]
+    }
+  }
+}

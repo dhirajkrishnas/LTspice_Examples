@@ -1,0 +1,173 @@
+{
+  "title": "Loop gain and stability",
+  "sims": {
+    "loop-gain.asc": {
+      "checks": [
+        {
+          "m": "pm",
+          "what": "Phase margin, 20 pF load",
+          "unit": "°",
+          "min": 40,
+          "step": 0
+        },
+        {
+          "m": "pm",
+          "what": "Phase margin, 2 nF load",
+          "unit": "°",
+          "max": 0,
+          "step": 1
+        },
+        {
+          "m": "pm",
+          "what": "Phase margin, 2 nF through 150 Ω",
+          "unit": "°",
+          "min": 45,
+          "step": 2
+        }
+      ]
+    },
+    "step.asc": {
+      "checks": [
+        {
+          "m": "overshoot",
+          "what": "Overshoot, 20 pF load",
+          "unit": "%",
+          "max": 35,
+          "step": 0
+        },
+        {
+          "m": "overshoot",
+          "what": "Overshoot, 2 nF load",
+          "unit": "%",
+          "min": 100,
+          "step": 1
+        },
+        {
+          "m": "overshoot",
+          "what": "Overshoot, 2 nF through 150 Ω",
+          "unit": "%",
+          "max": 10,
+          "step": 2
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "loop-gain.asc",
+    "caught_by": [
+      "pm"
+    ]
+  },
+  "plots": [
+    {
+      "out": "loop-gain.png",
+      "file": "loop-gain.asc",
+      "kind": "ac",
+      "xlabel": "Frequency (Hz)",
+      "steps": [
+        "20 pF load",
+        "2 nF load",
+        "2 nF through 150 Ω"
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(drv)/V(fb)",
+              ""
+            ]
+          ],
+          "label": "Loop gain (dB)",
+          "title": "Loop gain: read the phase where each curve crosses 0 dB",
+          "lines": [
+            [
+              0,
+              "0 dB"
+            ]
+          ]
+        },
+        {
+          "y": [
+            [
+              "V(drv)/V(fb)",
+              ""
+            ]
+          ],
+          "phase": true,
+          "near": 90,
+          "label": "Phase margin (°)",
+          "lines": [
+            [
+              0,
+              "oscillates below 0°"
+            ]
+          ],
+          "legend": "lower left",
+          "ylim": [
+            -120,
+            200
+          ]
+        }
+      ]
+    },
+    {
+      "out": "step.png",
+      "file": "step.asc",
+      "xscale": 1000000.0,
+      "x": [
+        0.5,
+        6
+      ],
+      "xlabel": "Time (µs)",
+      "pick": [
+        0,
+        2
+      ],
+      "steps": [
+        "20 pF load",
+        "2 nF through 150 Ω"
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Output (V)",
+          "title": "The stable cases settle..."
+        }
+      ]
+    },
+    {
+      "out": "oscillation.png",
+      "file": "step.asc",
+      "xscale": 1000000.0,
+      "x": [
+        0.5,
+        6
+      ],
+      "xlabel": "Time (µs)",
+      "pick": [
+        1
+      ],
+      "steps": [
+        "2 nF load"
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Output (V)",
+          "title": "...and 2 nF straight on the output oscillates"
+        }
+      ]
+    }
+  ]
+}

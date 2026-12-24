@@ -1,0 +1,46 @@
+# Maintaining this repository
+
+Learners do not need this page.
+
+## Check everything
+
+```text
+python scripts/lint.py             links, schematics, lesson.json. Takes seconds, no LTspice
+python scripts/run.py test         every simulation and every planted bug
+python scripts/run.py results      the same, and rewrites the results tables
+python scripts/run.py figures      redraws every picture
+```
+
+Run `lint` and `test` before every push that changes a circuit.
+
+## How a lesson is made
+
+| File | Contents |
+|---|---|
+| `README.md` | The text. The part between `<!-- results -->` marks is written by `run.py results` |
+| `*.asc` | The schematics |
+| `bug.asc` | The same circuit with one mistake |
+| `lesson.json` | What to simulate, the limits, and the plots |
+| `analysis.py` | Optional: `measure(path)` returns extra results, `figures(stage, img, plt)` draws extra pictures |
+| `img/` | Written by `run.py figures`. Do not edit |
+
+In `lesson.json`, a check has the name of the measurement (`m`), a description (`what`), a `unit`, and at least one limit: `hand` with `tol` in percent, `min` or `max`.
+With `.step`, `step` picks a step by number, or `max`, `min`, `mean` or `spread` over all of them.
+
+## Rules
+
+1. Work out the answer by hand first. A limit that is copied from the simulation proves nothing.
+2. The planted bug must fail one of the lesson's own checks. `run.py` verifies this.
+3. Use only parts that come with LTspice, or models whose licence allows sharing, with the licence next to them.
+4. Say *simulated* until something has been measured.
+5. Write short sentences in plain words. Explain a term where it first appears.
+
+## Traps in LTspice
+
+- A straight wire between two pins of the same part disappears. Lead it around the part.
+- A net with two names keeps only one of them, and the other cannot be measured.
+- Runs that need an accurate answer need a largest time step in `.tran`, and `.options plotwinsize=0`.
+
+## The SKY130 models
+
+`python scripts/make_sky130.py` builds them from the original files. `python scripts/check_ngspice.py <path to ngspice>` compares LTspice with ngspice.

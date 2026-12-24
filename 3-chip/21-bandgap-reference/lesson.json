@@ -1,0 +1,154 @@
+{
+  "title": "Bandgap reference",
+  "sims": {
+    "temperature.asc": {
+      "checks": [
+        {
+          "m": "v27",
+          "what": "Reference voltage at 27 °C",
+          "unit": "V",
+          "hand": 1.21,
+          "tol": 1
+        },
+        {
+          "m": "tc",
+          "what": "Drift from -40 to 125 °C",
+          "unit": "ppm/°C",
+          "max": 30
+        }
+      ]
+    },
+    "supply.asc": {
+      "checks": [
+        {
+          "m": "start",
+          "what": "Works from a supply of",
+          "unit": "V",
+          "max": 2.2,
+          "scale": 1000
+        },
+        {
+          "m": "line",
+          "what": "Change per volt of supply",
+          "unit": "V",
+          "max": 0.002
+        }
+      ]
+    },
+    "start-up.asc": {
+      "checks": [
+        {
+          "m": "pk",
+          "what": "Highest voltage during start-up",
+          "unit": "V",
+          "max": 1.25
+        },
+        {
+          "m": "fin",
+          "what": "Voltage after start-up",
+          "unit": "V",
+          "hand": 1.21,
+          "tol": 1
+        }
+      ]
+    },
+    "mismatch.asc": {
+      "checks": [
+        {
+          "m": "spread",
+          "what": "Spread between chips (standard deviation)",
+          "unit": "%",
+          "hand": 1.5,
+          "tol": 35
+        }
+      ]
+    },
+    "ripple.asc": {
+      "checks": [
+        {
+          "m": "psrr",
+          "what": "Supply rejection at 1 kHz",
+          "unit": "dB",
+          "min": 60
+        },
+        {
+          "m": "p1M",
+          "what": "Supply rejection at 1 MHz",
+          "unit": "dB",
+          "min": 25
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "start-up.asc",
+    "caught_by": [
+      "pk",
+      "fin"
+    ]
+  },
+  "plots": [
+    {
+      "out": "temperature.png",
+      "file": "temperature.asc",
+      "kind": "dc",
+      "xlabel": "Temperature (°C)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(vref)",
+              ""
+            ]
+          ],
+          "label": "Reference (V)",
+          "ylim": [
+            1.19,
+            1.24
+          ],
+          "title": "The rising and the falling part cancel"
+        },
+        {
+          "y": [
+            [
+              "V(va)",
+              "base-emitter voltage, falls"
+            ],
+            [
+              "V(vref)-V(va)",
+              "voltage on X18, rises"
+            ]
+          ],
+          "label": "Voltage (V)"
+        }
+      ]
+    },
+    {
+      "out": "start-up.png",
+      "file": "start-up.asc",
+      "xscale": 1000000.0,
+      "x": [
+        0,
+        40
+      ],
+      "xlabel": "Time (µs)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(vdd)",
+              "supply"
+            ],
+            [
+              "V(vref)",
+              "reference"
+            ]
+          ],
+          "label": "Voltage (V)",
+          "title": "Start-up without overshoot"
+        }
+      ]
+    }
+  ]
+}

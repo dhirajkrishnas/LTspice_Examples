@@ -1,0 +1,42 @@
+{
+  "title": "8 MHz crystal oscillator",
+  "sims": {
+    "crystal-oscillator.asc": {
+      "checks": [
+        {
+          "m": "freq",
+          "what": "Frequency",
+          "unit": "Hz",
+          "hand": 8003750.0,
+          "tol": 0.1
+        },
+        {
+          "m": "tstart",
+          "what": "Time to start",
+          "unit": "s",
+          "max": 0.0025
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "start-up.png",
+      "xscale": 1000000.0,
+      "xlabel": "Time (µs)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(xin)",
+              ""
+            ]
+          ],
+          "label": "Voltage at the crystal (V)",
+          "title": "The oscillation grows out of a tiny disturbance"
+        }
+      ],
+      "file": "crystal-oscillator.asc"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Matching a 433 MHz antenna",
+  "sims": {
+    "s-parameters.asc": {
+      "checks": [
+        {
+          "m": "s11",
+          "what": "Reflection at 433 MHz",
+          "unit": "dB",
+          "max": -20
+        },
+        {
+          "m": "s21",
+          "what": "Transmission at 433 MHz",
+          "unit": "dB",
+          "min": -0.5
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "s-parameters.png",
+      "kind": "ac",
+      "linear": true,
+      "xscale": 1e-06,
+      "xlabel": "Frequency (MHz)",
+      "panels": [
+        {
+          "y": [
+            [
+              "S11(v1)",
+              "S11, reflected"
+            ],
+            [
+              "S21(v1)",
+              "S21, transmitted"
+            ]
+          ],
+          "label": "dB",
+          "title": "Almost everything gets through at 433 MHz",
+          "ylim": [
+            -45,
+            5
+          ]
+        }
+      ],
+      "file": "s-parameters.asc"
+    }
+  ]
+}

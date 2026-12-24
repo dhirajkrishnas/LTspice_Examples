@@ -1,0 +1,135 @@
+{
+  "title": "Current mirrors and bias",
+  "sims": {
+    "mirror.asc": {
+      "checks": [
+        {
+          "m": "i2",
+          "what": "Simple mirror, 1.5 V output",
+          "unit": "A",
+          "hand": 1e-05,
+          "tol": 6
+        },
+        {
+          "m": "r1",
+          "what": "Simple mirror, output resistance",
+          "unit": "Ω",
+          "min": 800000.0
+        },
+        {
+          "m": "c2",
+          "what": "Cascode mirror, 1.5 V output",
+          "unit": "A",
+          "hand": 1e-05,
+          "tol": 1
+        },
+        {
+          "m": "r2",
+          "what": "Cascode mirror, output resistance",
+          "unit": "Ω",
+          "min": 20000000.0
+        },
+        {
+          "m": "c0",
+          "what": "Cascode mirror, only 0.3 V output",
+          "unit": "A",
+          "hand": 1e-05,
+          "tol": 5
+        }
+      ]
+    },
+    "bias.asc": {
+      "checks": [
+        {
+          "m": "i16",
+          "what": "Reference current at 1.6 V supply",
+          "unit": "A",
+          "hand": 1e-05,
+          "tol": 8
+        },
+        {
+          "m": "i20",
+          "what": "Reference current at 2.0 V supply",
+          "unit": "A",
+          "hand": 1e-05,
+          "tol": 8
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "bias.asc",
+    "caught_by": [
+      "i16"
+    ]
+  },
+  "plots": [
+    {
+      "out": "mirror.png",
+      "file": "mirror.asc",
+      "kind": "dc",
+      "xlabel": "Output voltage (V)",
+      "panels": [
+        {
+          "y": [
+            [
+              "Ix(x2:d)",
+              "simple"
+            ],
+            [
+              "Ix(x6:d)",
+              "wide-swing cascode"
+            ]
+          ],
+          "scale": 1000000.0,
+          "label": "Output current (µA)",
+          "ylim": [
+            7,
+            11.5
+          ],
+          "title": "The cascode holds its current from 0.4 V upwards",
+          "lines": [
+            [
+              10,
+              "10 µA wanted"
+            ]
+          ],
+          "legend": "lower right"
+        }
+      ]
+    },
+    {
+      "out": "bias.png",
+      "file": "bias.asc",
+      "xscale": 1000000.0,
+      "xlabel": "Time (µs)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(vdd)",
+              "supply"
+            ]
+          ],
+          "label": "Supply (V)"
+        },
+        {
+          "y": [
+            [
+              "I(V2)",
+              ""
+            ]
+          ],
+          "scale": 1000000.0,
+          "ylim": [
+            0,
+            14
+          ],
+          "label": "Output (µA)",
+          "title": "The reference starts by itself and barely notices the supply"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "title": "When the simulator lies",
+  "sims": {
+    "ring-trap.asc": {
+      "checks": [
+        {
+          "m": "left",
+          "what": "Ringing left after 160 cycles, trapezoidal",
+          "unit": "V",
+          "hand": 1,
+          "tol": 3
+        }
+      ]
+    },
+    "ring-gear.asc": {
+      "checks": [
+        {
+          "m": "left",
+          "what": "Ringing left after 160 cycles, Gear",
+          "unit": "V",
+          "max": 0.5
+        }
+      ]
+    },
+    "pulse.asc": {
+      "checks": [
+        {
+          "m": "seen",
+          "what": "Height of a 4 µs pulse in a 10 ms run",
+          "unit": "V",
+          "hand": 1,
+          "tol": 0.1
+        }
+      ]
+    },
+    "thd.asc": {
+      "checks": [
+        {
+          "m": "thd",
+          "what": "Distortion of a pure sine",
+          "unit": "%",
+          "max": 0.001
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "thd.asc",
+    "caught_by": [
+      "thd"
+    ]
+  },
+  "plots": [
+    {
+      "out": "trap.png",
+      "file": "ring-trap.asc",
+      "xscale": 1000000.0,
+      "x": [
+        0,
+        100
+      ],
+      "xlabel": "Time (µs)",
+      "height": 2.6,
+      "panels": [
+        {
+          "y": [
+            [
+              "V(tank)",
+              ""
+            ]
+          ],
+          "label": "Tank (V)",
+          "title": "Trapezoidal: rings for ever, which is correct"
+        }
+      ]
+    },
+    {
+      "out": "gear.png",
+      "file": "ring-gear.asc",
+      "xscale": 1000000.0,
+      "x": [
+        0,
+        100
+      ],
+      "xlabel": "Time (µs)",
+      "height": 2.6,
+      "panels": [
+        {
+          "y": [
+            [
+              "V(tank)",
+              ""
+            ]
+          ],
+          "label": "Tank (V)",
+          "title": "Gear: the ringing dies, though nothing in the circuit can damp it"
+        }
+      ]
+    }
+  ]
+}

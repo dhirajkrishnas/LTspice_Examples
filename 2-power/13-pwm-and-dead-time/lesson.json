@@ -1,0 +1,89 @@
+{
+  "title": "PWM and dead time",
+  "sims": {
+    "unipolar.asc": {
+      "checks": [
+        {
+          "m": "fundamental",
+          "what": "50 Hz output, peak",
+          "unit": "V",
+          "hand": 33.98,
+          "tol": 1
+        },
+        {
+          "m": "leg40",
+          "what": "Noise near 40 kHz, one leg",
+          "unit": "V",
+          "min": 10
+        },
+        {
+          "m": "out40",
+          "what": "Noise near 40 kHz, between legs",
+          "unit": "V",
+          "max": 0.5
+        }
+      ]
+    },
+    "dead-time.asc": {
+      "checks": [
+        {
+          "m": "gap1",
+          "what": "Gap before the high switch turns on",
+          "unit": "s",
+          "hand": 2.02e-07,
+          "tol": 10
+        },
+        {
+          "m": "gap2",
+          "what": "Gap before the low switch turns on",
+          "unit": "s",
+          "hand": 2.02e-07,
+          "tol": 10
+        },
+        {
+          "m": "overlap",
+          "what": "Both on at once",
+          "unit": "V",
+          "max": 0.1
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "dead-time.asc",
+    "caught_by": [
+      "gap1",
+      "overlap"
+    ]
+  },
+  "plots": [
+    {
+      "out": "dead-time.png",
+      "file": "dead-time.asc",
+      "xscale": 1000000.0,
+      "x": [
+        0.5,
+        5.5
+      ],
+      "xlabel": "Time (µs)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(high)",
+              "high switch"
+            ],
+            [
+              "V(low)",
+              "low switch"
+            ]
+          ],
+          "label": "Gate signal (V)",
+          "title": "A 0.2 µs gap separates the two switches at every edge",
+          "legend": "center right"
+        }
+      ]
+    }
+  ]
+}

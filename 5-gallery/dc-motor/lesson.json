@@ -1,0 +1,59 @@
+{
+  "title": "A DC motor from a model file",
+  "sims": {
+    "dc-motor.asc": {
+      "checks": [
+        {
+          "m": "ipk",
+          "what": "Starting current",
+          "unit": "A",
+          "min": 10,
+          "max": 12
+        },
+        {
+          "m": "irun",
+          "what": "Running current",
+          "unit": "A",
+          "hand": 1,
+          "tol": 3
+        },
+        {
+          "m": "speed",
+          "what": "Speed",
+          "unit": "rad/s",
+          "hand": 550,
+          "tol": 2
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "start.png",
+      "xscale": 1000.0,
+      "xlabel": "Time (ms)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(speed)",
+              ""
+            ]
+          ],
+          "label": "Speed (rad/s)",
+          "title": "Switched on at 10 ms, off at 300 ms"
+        },
+        {
+          "y": [
+            [
+              "Ix(x1:p)",
+              ""
+            ]
+          ],
+          "label": "Motor current (A)"
+        }
+      ],
+      "file": "dc-motor.asc"
+    }
+  ]
+}

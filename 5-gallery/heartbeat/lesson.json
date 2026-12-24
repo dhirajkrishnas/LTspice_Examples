@@ -1,0 +1,65 @@
+{
+  "title": "Cleaning up a heartbeat",
+  "sims": {
+    "heartbeat.asc": {
+      "checks": [
+        {
+          "m": "before",
+          "what": "Hum before the filter, between two beats",
+          "unit": "V",
+          "hand": 1,
+          "tol": 8
+        },
+        {
+          "m": "after",
+          "what": "Hum after the filter",
+          "unit": "V",
+          "max": 0.03
+        },
+        {
+          "m": "diff",
+          "what": "Largest difference between circuit and formula",
+          "unit": "V",
+          "max": 0.05
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "heartbeat.png",
+      "xlabel": "Time (s)",
+      "x": [
+        1,
+        4
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(in)",
+              ""
+            ]
+          ],
+          "label": "Input (V)",
+          "title": "Before and after the 50 Hz notch"
+        },
+        {
+          "y": [
+            [
+              "V(out)",
+              "twin-T circuit"
+            ],
+            [
+              "V(ideal)",
+              "formula"
+            ]
+          ],
+          "label": "Output (V)",
+          "title": "The formula hides the circuit: they agree"
+        }
+      ],
+      "file": "heartbeat.asc"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "title": "Filters, noise and heat",
+  "sims": {
+    "filter-sweep.asc": {
+      "checks": [
+        {
+          "m": "at80k",
+          "what": "Ripple that reaches the supply at 80 kHz",
+          "unit": "A/A",
+          "hand": 0.00179,
+          "tol": 3,
+          "step": 1
+        },
+        {
+          "m": "peak",
+          "what": "Filter peak without damping",
+          "unit": "A/A",
+          "min": 10,
+          "step": 0
+        },
+        {
+          "m": "peak",
+          "what": "Filter peak with damping",
+          "unit": "A/A",
+          "max": 1.6,
+          "step": 1
+        }
+      ]
+    },
+    "input-filter.asc": {
+      "checks": [
+        {
+          "m": "wobble",
+          "what": "Bus wobble after 9 ms, no damping",
+          "unit": "V",
+          "min": 20,
+          "step": 0
+        },
+        {
+          "m": "wobble",
+          "what": "Bus wobble after 9 ms, with damping",
+          "unit": "V",
+          "max": 0.1,
+          "step": 1
+        }
+      ]
+    },
+    "heat.asc": {
+      "checks": [
+        {
+          "m": "hot",
+          "what": "MOSFET temperature at 3 A",
+          "unit": "°C",
+          "hand": 52.5,
+          "tol": 2,
+          "step": 0
+        },
+        {
+          "m": "hot",
+          "what": "MOSFET temperature at 6 A",
+          "unit": "°C",
+          "hand": 79.9,
+          "tol": 2,
+          "step": 1
+        },
+        {
+          "m": "hot",
+          "what": "MOSFET temperature at 9 A",
+          "unit": "°C",
+          "hand": 152,
+          "tol": 2,
+          "step": 2
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "input-filter.asc",
+    "caught_by": [
+      "wobble"
+    ]
+  },
+  "plots": [
+    {
+      "out": "bus.png",
+      "file": "input-filter.asc",
+      "xscale": 1000.0,
+      "x": [
+        0,
+        6
+      ],
+      "xlabel": "Time (ms)",
+      "steps": [
+        "no damping",
+        "with C2 and R1"
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(bus)",
+              ""
+            ]
+          ],
+          "label": "Bus voltage (V)",
+          "title": "A converter can make its own input filter oscillate"
+        }
+      ]
+    },
+    {
+      "out": "heat.png",
+      "file": "heat.asc",
+      "xscale": 0.016666666666666666,
+      "x": [
+        0,
+        15
+      ],
+      "xlabel": "Time (minutes)",
+      "steps": [
+        "3 A",
+        "6 A",
+        "9 A"
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(tj)",
+              ""
+            ]
+          ],
+          "label": "MOSFET temperature (°C)",
+          "title": "Three times the current heats the MOSFET nine times as much"
+        }
+      ]
+    }
+  ]
+}

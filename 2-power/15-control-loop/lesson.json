@@ -1,0 +1,118 @@
+{
+  "title": "Control loop",
+  "sims": {
+    "voltage-loop.asc": {
+      "checks": [
+        {
+          "m": "fc",
+          "what": "Voltage loop crossover, no load",
+          "unit": "Hz",
+          "hand": 8000.0,
+          "tol": 5,
+          "step": 1
+        },
+        {
+          "m": "pm",
+          "what": "Voltage loop phase margin, no load",
+          "unit": "°",
+          "hand": 64,
+          "tol": 5,
+          "step": 1
+        },
+        {
+          "m": "pm",
+          "what": "Voltage loop phase margin, full load",
+          "unit": "°",
+          "min": 60,
+          "step": 0
+        }
+      ]
+    },
+    "total-loop.asc": {
+      "checks": [
+        {
+          "m": "pm",
+          "what": "Phase margin of both loops together, worst case",
+          "unit": "°",
+          "min": 50,
+          "step": "min"
+        }
+      ]
+    },
+    "switching-loop.asc": {
+      "checks": [
+        {
+          "m": "fc",
+          "what": "Crossover measured on the switching circuit",
+          "unit": "Hz",
+          "hand": 6800.0,
+          "tol": 8
+        },
+        {
+          "m": "pm",
+          "what": "Phase margin measured on the switching circuit",
+          "unit": "°",
+          "hand": 73,
+          "tol": 8
+        }
+      ]
+    },
+    "switching.asc": {
+      "checks": [
+        {
+          "m": "vrms",
+          "what": "Output",
+          "unit": "V",
+          "hand": 24,
+          "tol": 1
+        },
+        {
+          "m": "thd",
+          "what": "Distortion",
+          "unit": "%",
+          "max": 0.5
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "voltage-loop.asc",
+    "caught_by": [
+      "pm"
+    ]
+  },
+  "plots": [
+    {
+      "out": "waveforms.png",
+      "file": "switching.asc",
+      "xscale": 1000.0,
+      "x": [
+        20,
+        40
+      ],
+      "xlabel": "Time (ms)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(oa)-V(ob)",
+              ""
+            ]
+          ],
+          "label": "Output (V)",
+          "title": "Output of the closed loop: 24 V rms, 50 Hz"
+        },
+        {
+          "y": [
+            [
+              "I(L1)",
+              ""
+            ]
+          ],
+          "label": "Inductor current (A)"
+        }
+      ]
+    }
+  ]
+}

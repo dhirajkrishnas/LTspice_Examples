@@ -1,0 +1,23 @@
+{
+  "title": "Measuring a loop like in the lab",
+  "sims": {
+    "loop-analyzer.asc": {
+      "checks": [
+        {
+          "m": "fc",
+          "what": "Crossover measured by the analyzer",
+          "unit": "Hz",
+          "hand": 8200.0,
+          "tol": 5
+        },
+        {
+          "m": "pm",
+          "what": "Phase margin measured by the analyzer",
+          "unit": "°",
+          "hand": 51,
+          "tol": 6
+        }
+      ]
+    }
+  }
+}

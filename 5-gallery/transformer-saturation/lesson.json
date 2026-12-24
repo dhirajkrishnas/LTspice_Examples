@@ -1,0 +1,47 @@
+{
+  "title": "When a magnetic core gives up",
+  "sims": {
+    "transformer-saturation.asc": {
+      "checks": [
+        {
+          "m": "ok",
+          "what": "Peak current, 20 µs",
+          "unit": "A",
+          "max": 1,
+          "step": 0
+        },
+        {
+          "m": "ok",
+          "what": "Peak current, 40 µs",
+          "unit": "A",
+          "min": 10,
+          "step": 1
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "saturation.png",
+      "xscale": 1000000.0,
+      "xlabel": "Time (µs)",
+      "steps": [
+        "20 µs pulse",
+        "40 µs pulse"
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "I(L1)",
+              ""
+            ]
+          ],
+          "label": "Coil current (A)",
+          "title": "Twice the time, almost a hundred times the current"
+        }
+      ],
+      "file": "transformer-saturation.asc"
+    }
+  ]
+}

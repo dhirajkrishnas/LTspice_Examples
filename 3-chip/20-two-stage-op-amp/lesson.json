@@ -1,0 +1,189 @@
+{
+  "title": "Two-stage op-amp",
+  "sims": {
+    "open-loop.asc": {
+      "checks": [
+        {
+          "m": "gain",
+          "what": "Voltage gain",
+          "unit": "dB",
+          "hand": 74,
+          "tol": 5
+        },
+        {
+          "m": "gbw",
+          "what": "Gain-bandwidth",
+          "unit": "Hz",
+          "hand": 10000000.0,
+          "tol": 12
+        },
+        {
+          "m": "pm",
+          "what": "Phase margin with 5 pF",
+          "unit": "°",
+          "min": 60
+        }
+      ]
+    },
+    "step.asc": {
+      "checks": [
+        {
+          "m": "over",
+          "what": "Overshoot of a 50 mV step",
+          "unit": "%",
+          "max": 10
+        },
+        {
+          "m": "idd",
+          "what": "Supply current",
+          "unit": "A",
+          "hand": 0.00013,
+          "tol": 8
+        }
+      ]
+    },
+    "large-step.asc": {
+      "checks": [
+        {
+          "m": "slew",
+          "what": "Slew rate",
+          "unit": "V/s",
+          "hand": 8300000.0,
+          "tol": 12
+        }
+      ]
+    },
+    "noise.asc": {
+      "checks": [
+        {
+          "m": "e1k",
+          "what": "Input noise density at 1 kHz",
+          "unit": "V/√Hz",
+          "max": 1e-06
+        },
+        {
+          "m": "e1M",
+          "what": "Input noise density at 1 MHz",
+          "unit": "V/√Hz",
+          "max": 7e-08
+        },
+        {
+          "m": "total",
+          "what": "Total output noise as a buffer",
+          "unit": "V",
+          "max": 0.0003
+        }
+      ]
+    },
+    "supply.asc": {
+      "checks": [
+        {
+          "m": "psrr",
+          "what": "Supply rejection at 1 kHz",
+          "unit": "dB",
+          "min": 55
+        },
+        {
+          "m": "psrr1M",
+          "what": "Supply rejection at 1 MHz",
+          "unit": "dB",
+          "min": 15
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "open-loop.asc",
+    "caught_by": [
+      "gain"
+    ]
+  },
+  "plots": [
+    {
+      "out": "open-loop.png",
+      "file": "open-loop.asc",
+      "kind": "ac",
+      "xlabel": "Frequency (Hz)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Gain (dB)",
+          "title": "74 dB of gain, 9 MHz bandwidth",
+          "lines": [
+            [
+              0,
+              "0 dB"
+            ]
+          ]
+        },
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "phase": true,
+          "label": "Phase (°)",
+          "lines": [
+            [
+              -120,
+              "60° margin"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "out": "step.png",
+      "file": "step.asc",
+      "xscale": 1000000.0,
+      "x": [
+        0.9,
+        2.2
+      ],
+      "xlabel": "Time (µs)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(inp)",
+              "input"
+            ],
+            [
+              "V(out)",
+              "output"
+            ]
+          ],
+          "label": "Voltage (V)",
+          "title": "As a buffer: no ringing"
+        }
+      ]
+    },
+    {
+      "out": "noise.png",
+      "file": "noise.asc",
+      "kind": "noise",
+      "xlabel": "Frequency (Hz)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(inoise)",
+              ""
+            ]
+          ],
+          "scale": 1000000000.0,
+          "label": "Input noise (nV/√Hz)",
+          "title": "Small transistors are noisy at low frequency"
+        }
+      ]
+    }
+  ]
+}

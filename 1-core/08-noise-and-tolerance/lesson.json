@@ -1,0 +1,77 @@
+{
+  "title": "Noise and tolerance",
+  "sims": {
+    "noise.asc": {
+      "checks": [
+        {
+          "m": "en",
+          "what": "Input noise density at 10 kHz",
+          "unit": "V/√Hz",
+          "hand": 2.8e-09,
+          "tol": 8
+        },
+        {
+          "m": "eout",
+          "what": "Output noise density at 10 kHz",
+          "unit": "V/√Hz",
+          "hand": 2.83e-07,
+          "tol": 8
+        },
+        {
+          "m": "total",
+          "what": "Total output noise",
+          "unit": "V",
+          "hand": 0.0001,
+          "tol": 20
+        }
+      ]
+    },
+    "tolerance.asc": {
+      "checks": [
+        {
+          "m": "spread",
+          "what": "Spread of the corner (standard deviation)",
+          "unit": "%",
+          "hand": 2.94,
+          "tol": 12
+        },
+        {
+          "m": "worst",
+          "what": "Largest error among 500 circuits",
+          "unit": "%",
+          "min": 4.5,
+          "max": 6.4
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "noise.asc",
+    "caught_by": [
+      "en",
+      "eout"
+    ]
+  },
+  "plots": [
+    {
+      "out": "noise.png",
+      "file": "noise.asc",
+      "kind": "noise",
+      "xlabel": "Frequency (Hz)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(onoise)",
+              ""
+            ]
+          ],
+          "scale": 1000000000.0,
+          "label": "Output noise (nV/√Hz)",
+          "title": "Noise is flat until the amplifier runs out of bandwidth"
+        }
+      ]
+    }
+  ]
+}

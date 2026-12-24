@@ -1,0 +1,109 @@
+{
+  "title": "Half-bridge: gate drive, ringing and losses",
+  "sims": {
+    "half-bridge.asc": {
+      "checks": [
+        {
+          "m": "ioff",
+          "what": "Current when the switch opens",
+          "unit": "A",
+          "hand": 6,
+          "tol": 1.5
+        },
+        {
+          "m": "vgate",
+          "what": "High-side gate voltage",
+          "unit": "V",
+          "hand": 11.6,
+          "tol": 8
+        },
+        {
+          "m": "vtop",
+          "what": "Peak switch-node voltage, 4.7 Ω gate resistor",
+          "unit": "V",
+          "min": 80,
+          "step": 0
+        },
+        {
+          "m": "vtop",
+          "what": "Peak switch-node voltage, 33 Ω gate resistor",
+          "unit": "V",
+          "max": 80,
+          "step": 1
+        },
+        {
+          "m": "eon",
+          "what": "Turn-on loss per pulse, 33 Ω",
+          "unit": "J",
+          "max": 5e-06,
+          "step": 1
+        },
+        {
+          "m": "eoff",
+          "what": "Turn-off loss per pulse, 33 Ω",
+          "unit": "J",
+          "max": 4e-06,
+          "step": 1
+        },
+        {
+          "m": "vmiller",
+          "what": "False turn-on voltage at the low gate",
+          "unit": "V",
+          "max": 1,
+          "step": "max"
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "half-bridge.asc",
+    "caught_by": [
+      "vgate"
+    ]
+  },
+  "plots": [
+    {
+      "out": "turn-on.png",
+      "file": "half-bridge.asc",
+      "xscale": 1000000.0,
+      "x": [
+        16,
+        16.25
+      ],
+      "xlabel": "Time (µs)",
+      "steps": [
+        "4.7 Ω gate resistor",
+        "33 Ω gate resistor"
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(sw)",
+              ""
+            ]
+          ],
+          "label": "Switch node (V)",
+          "title": "A slower turn-on rings less...",
+          "lines": [
+            [
+              80,
+              "80% of the 100 V rating"
+            ]
+          ]
+        },
+        {
+          "y": [
+            [
+              "Id(M1)",
+              ""
+            ]
+          ],
+          "label": "High switch current (A)",
+          "title": "...because it draws a smaller current spike from the other diode"
+        }
+      ]
+    }
+  ]
+}

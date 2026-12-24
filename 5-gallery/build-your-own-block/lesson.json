@@ -1,0 +1,47 @@
+{
+  "title": "Build your own block",
+  "sims": {
+    "build-your-own-block.asc": {
+      "checks": [
+        {
+          "m": "g0",
+          "what": "Gain at 1 kHz",
+          "unit": "dB",
+          "hand": -3.01,
+          "tol": 3
+        },
+        {
+          "m": "g1",
+          "what": "Gain at 10 kHz",
+          "unit": "dB",
+          "hand": -80,
+          "tol": 3
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "response.png",
+      "kind": "ac",
+      "xlabel": "Frequency (Hz)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(mid)",
+              "after one block"
+            ],
+            [
+              "V(out)",
+              "after two blocks"
+            ]
+          ],
+          "label": "Gain (dB)",
+          "title": "Two blocks make a 4th-order Butterworth filter"
+        }
+      ],
+      "file": "build-your-own-block.asc"
+    }
+  ]
+}

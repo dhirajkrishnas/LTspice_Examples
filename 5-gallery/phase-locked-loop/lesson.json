@@ -1,0 +1,47 @@
+{
+  "title": "Phase-locked loop",
+  "sims": {
+    "phase-locked-loop.asc": {
+      "checks": [
+        {
+          "m": "v1",
+          "what": "Control voltage at 1.00 MHz",
+          "unit": "V",
+          "hand": 0.5,
+          "tol": 2
+        },
+        {
+          "m": "v2",
+          "what": "Control voltage at 1.03 MHz",
+          "unit": "V",
+          "hand": 0.65,
+          "tol": 2
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "lock.png",
+      "xscale": 1000000.0,
+      "xlabel": "Time (µs)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(vc)",
+              "control voltage"
+            ],
+            [
+              "V(fm)",
+              "wanted"
+            ]
+          ],
+          "label": "Voltage (V)",
+          "title": "The loop locks, then follows the frequency jump"
+        }
+      ],
+      "file": "phase-locked-loop.asc"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "title": "RLC circuits: resonance and damping",
+  "sims": {
+    "rlc-step.asc": {
+      "checks": [
+        {
+          "m": "overshoot",
+          "what": "Overshoot with R = 0.5 Ω",
+          "unit": "%",
+          "hand": 78.0,
+          "tol": 1,
+          "step": 0
+        },
+        {
+          "m": "tring",
+          "what": "Ringing period with R = 0.5 Ω",
+          "unit": "s",
+          "hand": 0.0001993,
+          "tol": 1,
+          "step": 0
+        },
+        {
+          "m": "overshoot",
+          "what": "Overshoot with R = 6.32 Ω",
+          "unit": "%",
+          "max": 0.5,
+          "step": 1
+        }
+      ]
+    },
+    "rlc-sweep.asc": {
+      "checks": [
+        {
+          "m": "peak",
+          "what": "Peak gain with R = 0.5 Ω",
+          "unit": "V/V",
+          "hand": 6.34,
+          "tol": 1,
+          "step": 0
+        },
+        {
+          "m": "att",
+          "what": "Gain at 80 kHz",
+          "unit": "V/V",
+          "hand": 0.00397,
+          "tol": 3,
+          "step": 0
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "rlc-step.asc",
+    "caught_by": [
+      "overshoot"
+    ]
+  },
+  "plots": [
+    {
+      "out": "step.png",
+      "file": "rlc-step.asc",
+      "xscale": 1000.0,
+      "x": [
+        0,
+        1.5
+      ],
+      "xlabel": "Time (ms)",
+      "steps": [
+        "R = 0.5 Ω (rings)",
+        "R = 6.32 Ω (critical)",
+        "R = 16 Ω (slow)"
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Output (V)",
+          "title": "Same L and C: only the resistance decides whether it rings"
+        }
+      ]
+    },
+    {
+      "out": "sweep.png",
+      "file": "rlc-sweep.asc",
+      "kind": "ac",
+      "xlabel": "Frequency (Hz)",
+      "steps": [
+        "R = 0.5 Ω (rings)",
+        "R = 6.32 Ω (critical)",
+        "R = 16 Ω (slow)"
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Gain (dB)",
+          "title": "Low damping shows up as a peak at 5.03 kHz"
+        }
+      ]
+    }
+  ]
+}

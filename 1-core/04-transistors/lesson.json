@@ -1,0 +1,161 @@
+{
+  "title": "Transistors: amplifier and switch",
+  "sims": {
+    "amplifier-clip.asc": {
+      "checks": [
+        {
+          "m": "ic",
+          "what": "Collector current",
+          "unit": "A",
+          "hand": 0.00095,
+          "tol": 5
+        },
+        {
+          "m": "vc",
+          "what": "Collector voltage",
+          "unit": "V",
+          "hand": 7.5,
+          "tol": 4
+        }
+      ]
+    },
+    "amplifier-gain.asc": {
+      "checks": [
+        {
+          "m": "gain",
+          "what": "Gain at 1 kHz",
+          "unit": "V/V",
+          "hand": 35,
+          "tol": 8
+        },
+        {
+          "m": "f1",
+          "what": "Low corner",
+          "unit": "Hz",
+          "min": 5,
+          "max": 60
+        },
+        {
+          "m": "f2",
+          "what": "High corner",
+          "unit": "Hz",
+          "min": 1000000.0
+        }
+      ]
+    },
+    "switch.asc": {
+      "checks": [
+        {
+          "m": "ion",
+          "what": "Coil current",
+          "unit": "A",
+          "hand": 0.098,
+          "tol": 3
+        },
+        {
+          "m": "von",
+          "what": "Voltage lost in the switch",
+          "unit": "V",
+          "max": 0.5
+        },
+        {
+          "m": "vpeak",
+          "what": "Highest drain voltage",
+          "unit": "V",
+          "hand": 12.8,
+          "tol": 5
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "switch.asc",
+    "caught_by": [
+      "vpeak"
+    ]
+  },
+  "plots": [
+    {
+      "out": "clip.png",
+      "file": "amplifier-clip.asc",
+      "xscale": 1000.0,
+      "x": [
+        0,
+        3
+      ],
+      "xlabel": "Time (ms)",
+      "steps": [
+        "20 mV input",
+        "200 mV input"
+      ],
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Output (V)",
+          "title": "A small signal is amplified cleanly; a big one hits the supply and clips",
+          "legend": "lower right"
+        }
+      ]
+    },
+    {
+      "out": "gain.png",
+      "file": "amplifier-gain.asc",
+      "kind": "ac",
+      "xlabel": "Frequency (Hz)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Gain (dB)",
+          "title": "Capacitors set the low corner, the transistor sets the high one"
+        }
+      ]
+    },
+    {
+      "out": "switch.png",
+      "file": "switch.asc",
+      "xscale": 1000.0,
+      "x": [
+        0,
+        8
+      ],
+      "xlabel": "Time (ms)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(drain)",
+              ""
+            ]
+          ],
+          "label": "Drain (V)",
+          "title": "The diode holds the turn-off spike to about 0.8 V above the supply"
+        },
+        {
+          "y": [
+            [
+              "I(L1)",
+              "coil"
+            ],
+            [
+              "I(D1)",
+              "diode"
+            ]
+          ],
+          "label": "Current (mA)",
+          "scale": 1000.0
+        }
+      ]
+    }
+  ]
+}

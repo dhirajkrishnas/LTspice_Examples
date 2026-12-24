@@ -1,0 +1,25 @@
+Version 4
+SymbolType CELL
+LINE Normal 0 48 16 48
+LINE Normal 16 16 16 80
+LINE Normal 16 36 48 16
+LINE Normal 48 16 48 0
+LINE Normal 16 60 48 80
+LINE Normal 48 80 48 96
+LINE Normal 22 32 34 32
+LINE Normal 22 32 28 22
+WINDOW 0 56 32 Left 1
+WINDOW 3 56 72 Left 1
+SYMATTR Value mult=1
+SYMATTR Prefix X
+SYMATTR SpiceModel sky130_fd_pr__pnp_05v5_W3p40L3p40
+SYMATTR Description SKY130 PNP, emitter 3.4 um x 3.4 um
+PIN 48 96 NONE 0
+PINATTR PinName C
+PINATTR SpiceOrder 1
+PIN 0 48 NONE 0
+PINATTR PinName B
+PINATTR SpiceOrder 2
+PIN 48 0 NONE 0
+PINATTR PinName E
+PINATTR SpiceOrder 3

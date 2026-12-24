@@ -1,0 +1,14 @@
+* A brushed DC motor as an electrical circuit.
+* Pins:  p, n = the two wires.  speed = 1 V per rad/s (only for looking at).
+*   R, L   winding: ohm, henry
+*   K      volts per rad/s, and also newton metres per ampere
+*   J      inertia: kg m^2.  Speed behaves like the voltage on a capacitor J.
+*   load   torque of the load: newton metres
+.subckt motor p n speed params: R=1 L=500u K=20m J=10u load=20m
+R1 p a {R}
+L1 a b {L}
+B1 b n V=K*V(speed)
+B2 0 speed I=K*I(L1) - load*tanh(V(speed))
+C1 speed 0 {J}
+R2 speed 0 1Meg
+.ends motor

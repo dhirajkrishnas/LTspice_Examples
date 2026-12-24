@@ -1,0 +1,31 @@
+* SKY130 bipolar transistor, resistor and capacitor for LTspice.
+* Copyright 2020 The SkyWater PDK Authors. Licensed under the Apache License, Version 2.0.
+* Changed from the original: see scripts/make_sky130.py and models/sky130/README.md.
+* Source: https://github.com/google/skywater-pdk-libs-sky130_fd_pr
+
+* Bipolar transistor, emitter 3.4 um x 3.4 um, collector always at the substrate (ground).
+.subckt sky130_fd_pr__pnp_05v5_W3p40L3p40 c b e mult=1
+q1 c b e pnp34 {mult}
+.model pnp34 pnp tref=30 subs=1 cjc=14.2f cje=19.4f fc=0.5 mjc=0.24 mje=0.3 vjc=0.54 vje=0.74
++ tf=0.615n tr=50n af=1.3018 kf=4.9435e-11 rb=73.32 re=5.3848 irb=0.2m rc=100 rbm=25.19
++ is={7.119e-18*corners(1.0046e+00,7.8658e-01,1.2104e+00,1.0046e+00,1.0046e+00)} bf={16.603*corners(1.1288e+00,4.6158e-01,1.7922e+00,1.1288e+00,1.1288e+00)} ise={1.031e-15*corners(0.745,0.745,6.4618e-01,0.745,0.745)} nf={corners(1.0009e+00,1.0009e+00,1.0009e+00,1.0009e+00,1.0009e+00)}
++ vaf=111.6 ikf=0.38589m ne=1.64 br=0.2675 nr=1 var=4.3 ikr=4.3m nkf=0.426 isc=1.9855e-15 nc=1
++ xtb=1.692 xti=5 eg=1.125
+.ends
+
+* Poly resistor, 2000 ohm per square. The original's small voltage dependence is left out.
+* rcorner scales every resistor on the chip together.
+.param rcorner=1
+.subckt sky130_fd_pr__res_xhigh_po a b w=0.69 l=10 mult=1
+.param we=w-0.056-0.0672*max(0.69-w,0)
+.param body=2000*(l-0.0592)/we*rcorner*(1+mismatch*gauss(0.0347)/sqrt(w*l*mult))
+r1 a 1 {188.2/(we+1.41)/mult} tc=-4.3e-4,-1.3e-5
+r2 1 2 {body/mult} tc=-1.47e-3,2.7e-6
+r3 2 b {188.2/(we+1.41)/mult} tc=-4.3e-4,-1.3e-5
+.ends
+
+* Metal capacitor: 2 fF per um2 plus 0.19 fF per um of edge.
+.subckt sky130_fd_pr__cap_mim_m3_1 a b w=10 l=10 mult=1
+c1 a b {mult*(2f*w*l+0.38f*(w+l))*(1+mismatch*gauss(0.028)/sqrt(w*l*mult))}
+.ends
+

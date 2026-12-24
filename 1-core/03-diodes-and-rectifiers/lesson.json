@@ -1,0 +1,121 @@
+{
+  "title": "Diodes and rectifiers",
+  "sims": {
+    "diode-curve.asc": {
+      "checks": [
+        {
+          "m": "vf1m",
+          "what": "Forward voltage at 1 mA",
+          "unit": "V",
+          "min": 0.55,
+          "max": 0.65
+        },
+        {
+          "m": "slope",
+          "what": "Extra voltage for 10 times the current",
+          "unit": "V",
+          "hand": 0.104,
+          "tol": 2
+        }
+      ]
+    },
+    "rectifier.asc": {
+      "checks": [
+        {
+          "m": "vmax",
+          "what": "Peak output",
+          "unit": "V",
+          "hand": 15.2,
+          "tol": 3
+        },
+        {
+          "m": "ripple",
+          "what": "Ripple",
+          "unit": "V",
+          "hand": 1.42,
+          "tol": 30
+        },
+        {
+          "m": "irun",
+          "what": "Peak diode current, running",
+          "unit": "A",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "m": "istart",
+          "what": "Peak capacitor current at switch-on",
+          "unit": "A",
+          "min": 5,
+          "max": 60
+        }
+      ]
+    }
+  },
+  "bug": {
+    "file": "bug.asc",
+    "same_as": "rectifier.asc",
+    "caught_by": [
+      "ripple",
+      "irun"
+    ]
+  },
+  "plots": [
+    {
+      "out": "curve.png",
+      "file": "diode-curve.asc",
+      "kind": "dc",
+      "logx": true,
+      "xscale": 1000.0,
+      "xlabel": "Current (mA)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(vd)",
+              ""
+            ]
+          ],
+          "label": "Forward voltage (V)",
+          "title": "Ten times the current costs only about 0.1 V more"
+        }
+      ]
+    },
+    {
+      "out": "rectifier.png",
+      "file": "rectifier.asc",
+      "xscale": 1000.0,
+      "x": [
+        0,
+        80
+      ],
+      "xlabel": "Time (ms)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(out)",
+              ""
+            ]
+          ],
+          "label": "Output (V)",
+          "title": "The capacitor holds the output up between peaks"
+        },
+        {
+          "y": [
+            [
+              "I(D1)",
+              "D1"
+            ],
+            [
+              "I(D2)",
+              "D2"
+            ]
+          ],
+          "label": "Diode current (A)",
+          "title": "The diodes conduct in short, tall pulses"
+        }
+      ]
+    }
+  ]
+}

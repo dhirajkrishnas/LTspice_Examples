@@ -1,0 +1,57 @@
+{
+  "title": "Traffic light",
+  "sims": {
+    "state-machine.asc": {
+      "checks": [
+        {
+          "m": "ty",
+          "what": "Green to yellow after the button",
+          "unit": "s",
+          "max": 0.2
+        },
+        {
+          "m": "tr",
+          "what": "Length of the yellow phase",
+          "unit": "s",
+          "hand": 3,
+          "tol": 3
+        },
+        {
+          "m": "tg",
+          "what": "Length of the red phase",
+          "unit": "s",
+          "hand": 10,
+          "tol": 3
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "states.png",
+      "xlabel": "Time (s)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(button)",
+              ""
+            ]
+          ],
+          "label": "Button"
+        },
+        {
+          "y": [
+            [
+              "V(light)",
+              ""
+            ]
+          ],
+          "label": "Light",
+          "title": "0 = green, 1 = yellow, 2 = red"
+        }
+      ],
+      "file": "state-machine.asc"
+    }
+  ]
+}

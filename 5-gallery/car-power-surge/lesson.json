@@ -1,0 +1,51 @@
+{
+  "title": "Surviving a car battery",
+  "sims": {
+    "car-power-surge.asc": {
+      "checks": [
+        {
+          "m": "raw",
+          "what": "Lowest voltage on the car line",
+          "unit": "V",
+          "max": -60
+        },
+        {
+          "m": "low",
+          "what": "Lowest voltage at the load",
+          "unit": "V",
+          "min": 6
+        },
+        {
+          "m": "high",
+          "what": "Highest voltage at the load",
+          "unit": "V",
+          "max": 30
+        }
+      ]
+    }
+  },
+  "plots": [
+    {
+      "out": "surge.png",
+      "xscale": 1000.0,
+      "xlabel": "Time (ms)",
+      "panels": [
+        {
+          "y": [
+            [
+              "V(car)",
+              "car line"
+            ],
+            [
+              "V(load)",
+              "protected load"
+            ]
+          ],
+          "label": "Voltage (V)",
+          "title": "ISO 7637-2 pulse 1"
+        }
+      ],
+      "file": "car-power-surge.asc"
+    }
+  ]
+}
