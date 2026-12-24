@@ -1,6 +1,7 @@
 # 00 · First circuit: an RC low-pass filter
 
 **You will learn** to draw a circuit, run it, and read the answer three ways: at rest, over time, and over frequency.
+
 **Before this:** install LTspice with [the setup guide](../../docs/setup.md).
 
 ![Schematic](img/rc-sweep.svg)

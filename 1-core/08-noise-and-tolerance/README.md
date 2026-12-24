@@ -1,6 +1,7 @@
 # 08 · Noise and tolerance
 
 **You will learn** how small a signal your circuit can handle, and how to design so that every copy works, not just the first.
+
 **Before this:** [07 · Loop gain and stability](../07-loop-gain-and-stability)
 
 ## Part 1: noise

@@ -1,6 +1,7 @@
 # 17 · SKY130 transistors
 
 **You will learn** how to choose the size of a transistor on a chip, using charts instead of guesses.
+
 **Before this:** [Core level](../../1-core), especially [04 · Transistors](../../1-core/04-transistors)
 
 On a board you pick a transistor from a catalogue. On a chip **you draw it**: you choose its width `W` and length `L`.

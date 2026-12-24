@@ -1,6 +1,7 @@
 # 18 · Current mirrors and bias
 
 **You will learn** how a chip copies currents, and where the first current comes from.
+
 **Before this:** [17 · SKY130 transistors](../17-sky130-transistors)
 
 Boards use resistors to set currents. On a chip, resistors are large and inaccurate, but **two transistors side by side are almost identical**. So one good current is made once and copied everywhere.

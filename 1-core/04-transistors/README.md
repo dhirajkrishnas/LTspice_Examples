@@ -1,6 +1,7 @@
 # 04 · Transistors: amplifier and switch
 
 **You will learn** the two jobs of a transistor: amplifying small signals, and switching power on and off.
+
 **Before this:** [03 · Diodes and rectifiers](../03-diodes-and-rectifiers)
 
 ## Job 1: the amplifier

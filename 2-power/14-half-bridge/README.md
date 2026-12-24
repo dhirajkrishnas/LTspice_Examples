@@ -1,6 +1,7 @@
 # 14 · Half-bridge: gate drive, ringing and losses
 
 **You will learn** how to drive the upper switch, why switch nodes ring, and how to choose a gate resistor.
+
 **Before this:** [13 · PWM and dead time](../13-pwm-and-dead-time)
 
 ![Half-bridge](img/half-bridge.svg)

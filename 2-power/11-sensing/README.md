@@ -1,6 +1,7 @@
 # 11 · Sensing voltage and current
 
 **You will learn** how a control circuit measures voltages and currents that are not referred to ground.
+
 **Before this:** [10 · DC-DC converters](../10-dc-dc-converters)
 
 A power circuit's control board runs from ±5 V. It needs to know a 34 V output that floats, and currents of many amps. These are the three circuits the [inverter](../../4-projects/inverter) uses.

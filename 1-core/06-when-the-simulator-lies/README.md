@@ -1,6 +1,7 @@
 # 06 · When the simulator lies
 
 **You will learn** five ways LTspice can give a confident wrong answer, and the habit that catches each one.
+
 **Before this:** [05 · Real op-amps](../05-real-op-amps)
 
 ## The idea

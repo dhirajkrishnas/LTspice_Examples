@@ -1,6 +1,7 @@
 # 01 · Circuit basics: Ohm, Kirchhoff and Thevenin
 
 **You will learn** the three rules behind every circuit, and how to shrink any resistor network to one source and one resistor.
+
 **Before this:** [00 · First circuit](../00-first-circuit)
 
 ![Loaded divider](img/thevenin.svg)

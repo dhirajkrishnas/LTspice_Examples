@@ -1,6 +1,7 @@
 # 02 · RLC circuits: resonance and damping
 
 **You will learn** why circuits ring, how to predict the overshoot, and how to stop it.
+
 **Before this:** [01 · Circuit basics](../01-circuit-basics)
 
 ![Schematic](img/rlc-step.svg)

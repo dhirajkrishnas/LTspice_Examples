@@ -1,6 +1,7 @@
 # 10 · DC-DC converters and magnetics
 
 **You will learn** how switching converters change voltage without wasting it, and how to size an inductor that does not saturate.
+
 **Before this:** the [core lessons](../../1-core), above all 02, 04 and 06.
 
 ## The idea

@@ -1,6 +1,7 @@
 # 12 · Sine and triangle
 
 **You will learn** how to make the two waveforms every analog inverter needs: a clean 50 Hz sine and a 40 kHz triangle.
+
 **Before this:** [11 · Sensing](../11-sensing)
 
 ## The sine: a Wien bridge

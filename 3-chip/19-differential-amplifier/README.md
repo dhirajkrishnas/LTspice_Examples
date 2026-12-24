@@ -1,6 +1,7 @@
 # 19 · Differential amplifier
 
 **You will learn** to design the most common building block on any analog chip, on paper, and hit the numbers at the first try.
+
 **Before this:** [18 · Current mirrors](../18-current-mirrors)
 
 ![Amplifier](img/open-loop.svg)

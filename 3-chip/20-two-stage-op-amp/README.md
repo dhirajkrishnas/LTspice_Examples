@@ -1,6 +1,7 @@
 # 20 · Two-stage op-amp
 
 **You will learn** how to get high gain at 1.8 V, and how to keep two gain stages stable.
+
 **Before this:** [19 · Differential amplifier](../19-differential-amplifier), [07 · Loop gain](../../1-core/07-loop-gain-and-stability)
 
 One stage gives 40 dB. Two stages in a row give more than 70 dB. This is the textbook CMOS op-amp, drawn with real on-chip parts, including the compensation resistor and capacitor.

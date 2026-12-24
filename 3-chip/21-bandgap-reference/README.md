@@ -1,6 +1,7 @@
 # 21 · Bandgap reference
 
 **You will learn** how a chip makes a voltage that does not change with temperature or supply, using only parts that do.
+
 **Before this:** [18 · Current mirrors](../18-current-mirrors), [20 · Two-stage op-amp](../20-two-stage-op-amp)
 
 Every regulator, converter and sensor compares against something. On a chip that something is usually a **bandgap reference**, and it always comes out near **1.2 V**, the bandgap of silicon.
@@ -42,7 +43,7 @@ The amplifier's input error is added to the 54 mV, so it is multiplied by 9 as w
 | Quantity | By hand | LTspice | Pass if | |
 |---|---:|---:|---|---|
 | Reference voltage at 27 °C | 1.21 V | **1.21 V** | ±1% of hand value | ✅ |
-| Drift from -40 to 125 °C | – | **13.2 ppm/ °C** | at most 30 ppm/ °C | ✅ |
+| Drift from -40 to 125 °C | – | **13.2 ppm/°C** | at most 30 ppm/°C | ✅ |
 | Works from a supply of | – | **1.67 V** | at most 2.2 V | ✅ |
 | Change per volt of supply | – | **228 µV** | at most 2 mV | ✅ |
 | Highest voltage during start-up | – | **1.21 V** | at most 1.25 V | ✅ |

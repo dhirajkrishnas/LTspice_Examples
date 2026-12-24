@@ -1,6 +1,7 @@
 # 03 · Diodes and rectifiers
 
 **You will learn** how a diode really behaves, and how to turn AC into DC and predict the ripple.
+
 **Before this:** [02 · RLC and damping](../02-rlc-and-damping)
 
 ## The idea

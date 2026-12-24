@@ -1,6 +1,7 @@
 # 09 · Filters and driving an ADC
 
 **You will learn** how to design an active filter, and how to connect a signal to an ADC without corrupting it.
+
 **Before this:** [08 · Noise and tolerance](../08-noise-and-tolerance)
 
 An ADC sampling at $f_s$ cannot tell a signal at $f$ from one at $f_s - f$. This is **aliasing**, and no software can undo it.

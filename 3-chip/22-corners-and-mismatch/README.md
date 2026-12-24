@@ -1,6 +1,7 @@
 # 22 · Corners, mismatch and layout
 
 **You will learn** to answer the question every chip review asks: does it still work on a bad day?
+
 **Before this:** [20 · Two-stage op-amp](../20-two-stage-op-amp), [08 · Noise and tolerance](../../1-core/08-noise-and-tolerance)
 
 You cannot fix a chip after production, and you never get exactly the transistors you simulated. Three different things go wrong:

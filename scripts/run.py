@@ -49,7 +49,7 @@ def eng(v, unit):
         return "no result"
     if unit in PLAIN or v == 0:
         s = f"{v:.0f}" if abs(v) >= 1000 else f"{v:.3g}"
-        return f"{s} {unit}".strip().replace(" %", "%").replace(" °", "°").replace("°C", " °C")
+        return f"{s} {unit}".strip().replace(" %", "%").replace(" °", "°").replace("°C", " °C").replace("/ °C", "/°C")
     for p, f in (("G", 1e9), ("M", 1e6), ("k", 1e3), ("", 1), ("m", 1e-3), ("µ", 1e-6), ("n", 1e-9), ("p", 1e-12), ("f", 1e-15)):
         if abs(v) >= f * 0.9995:
             break

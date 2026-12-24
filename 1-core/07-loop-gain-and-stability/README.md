@@ -1,6 +1,7 @@
 # 07 · Loop gain and stability
 
 **You will learn** why feedback circuits oscillate, how to measure phase margin, and how to fix a circuit that has too little.
+
 **Before this:** [06 · When the simulator lies](../06-when-the-simulator-lies)
 
 This is the most useful lesson in the course. Op-amps, power supplies, motor drives and chips all live or die by it.

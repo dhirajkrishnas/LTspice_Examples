@@ -1,6 +1,7 @@
 # 05 · Real op-amps: bandwidth, slew rate and offset
 
 **You will learn** the three limits that separate a real op-amp from the ideal one, and how to check each before you choose a part.
+
 **Before this:** [04 · Transistors](../04-transistors)
 
 ![Schematic](img/gain.svg)

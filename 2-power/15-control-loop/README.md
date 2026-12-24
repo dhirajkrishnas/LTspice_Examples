@@ -1,6 +1,7 @@
 # 15 · Control loop
 
 **You will learn** how feedback turns a rough switching bridge into a clean, stiff sine wave, and how to prove it is stable.
+
 **Before this:** [14 · Half-bridge](../14-half-bridge), and [07 · Loop gain](../../1-core/07-loop-gain-and-stability)
 
 Without feedback the output depends on the load, the supply and the dead time, and the LC filter rings at every change. This lesson closes the loop with four op-amps.

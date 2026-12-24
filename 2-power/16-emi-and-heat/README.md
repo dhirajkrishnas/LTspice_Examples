@@ -1,6 +1,7 @@
 # 16 · Filters, noise and heat
 
 **You will learn** how to keep switching noise out of the supply, why an input filter can make a good converter oscillate, and how to predict temperature.
+
 **Before this:** [15 · Control loop](../15-control-loop)
 
 ## 1. Keep the noise in

@@ -1,6 +1,7 @@
 # 13 · PWM and dead time
 
 **You will learn** how a comparator turns a smooth sine into switching pulses, and how to stop two switches from shorting the supply.
+
 **Before this:** [12 · Sine and triangle](../12-sine-and-triangle)
 
 ## PWM: a sine hidden in pulses
